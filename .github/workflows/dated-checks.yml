@@ -1,8 +1,10 @@
 # Dated checks: runs the checks that can go red while nobody pushes, every week.
 #
 # A quiet repo never runs push-only tests. config/social-platform-specs.json carries a review_by date for every
-# platform, and tests/test_platform_review_dates.py fails from 30 days before the earliest one. This job runs it
-# every week, so an expiring date reaches someone without anyone running the suite. On failure it opens (or comments
+# platform, and tests/test_platform_review_dates.py fails from 30 days before the earliest one; the model registry
+# (synced from Digital Marketing Pro) carries shutdown dates and a next_review_due that
+# tests/test_model_registry_dates.py checks. This job runs both every week, so an expiring date reaches someone
+# without anyone running the suite. On failure it opens (or comments
 # on) one issue labelled `dated-check`.
 # Stdlib only; no secrets beyond the built-in GITHUB_TOKEN.
 name: Dated checks
@@ -29,20 +31,21 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          python -m unittest tests.test_platform_review_dates -v 2>&1 | tee dated-output.txt
+          python -m unittest tests.test_platform_review_dates tests.test_model_registry_dates -v 2>&1 | tee dated-output.txt
       - name: Open or update the dated-check issue
         if: steps.dated.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh label create dated-check --color B60205 \
-            --description "A weekly dated check (a platform review date) failed" --force
+            --description "A weekly dated check (a platform review date or the model registry) failed" --force
           {
             echo "The weekly dated checks failed on $(date -u +%Y-%m-%d)."
             echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo
-            echo "A platform's review_by in config/social-platform-specs.json is within 30 days or has passed."
-            echo "Read the platform's page again, correct the limits, then move verified_on, status and review_by."
+            echo "A platform's review_by in config/social-platform-specs.json is within 30 days or has passed, or a model"
+            echo "registry date needs attention. For a platform, read its page again, correct the limits, then move"
+            echo "verified_on, status and review_by. For the registry, fix it in Digital Marketing Pro and sync it here."
             echo
             echo '```'
             tail -n 40 dated-output.txt
@@ -52,7 +55,7 @@ jobs:
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body-file body.md
           else
-            gh issue create --title "Dated checks failed: a platform review date needs attention" \
+            gh issue create --title "Dated checks failed: a platform review date or the model registry needs attention" \
               --label dated-check --body-file body.md
           fi
           exit 1

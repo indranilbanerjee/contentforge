@@ -282,8 +282,9 @@ class TestPlatformSpecs(unittest.TestCase):
                 self.assertTrue(stamp["sources"] and all(s.startswith("https://") for s in stamp["sources"]))
                 for key in ("reported", "practice"):
                     self.assertTrue(all(isinstance(x, str) and x for x in stamp.get(key, [])), key)
+        # Re-read at the vendors' pages on 2026-10-28; a later re-check moves the stamp forward, never back.
         for name in ("linkedin", "twitter", "facebook", "bluesky"):
-            self.assertEqual(provenance[name]["verified_on"], "2026-10-28", name)
+            self.assertGreaterEqual(provenance[name]["verified_on"], "2026-10-28", name)
 
     def test_facebook_says_its_headline_figure_is_reported(self):
         stamp = self.specs["_provenance"]["facebook"]

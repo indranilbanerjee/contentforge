@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.7.1] - 2026-12-01
+
+### Model and platform dates re-read at the source, and a weekly check that covers the model registry
+
+Upgrading: nothing migrates. ContentForge calls none of the models below by name; the registry is the suite's shared copy, kept identical to Digital Marketing Pro's.
+
+**The model registry, synced from Digital Marketing Pro 3.43.0** (vendor pages read 2026-12-01)
+
+- Claude Sonnet 4.5 retired on 2026-11-30; Claude Opus 4.5 is deprecated and retires on 2027-01-22 (replacement `claude-opus-5-5`); Claude Haiku 4.5 is still active.
+- `gpt-image-1.5` and `gpt-image-1-mini` shut down on 2026-12-01; OpenAI now names `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` as the replacement, and both are new entries. `gpt-image-2` is deprecated and shuts down on 2027-02-10.
+- Veo 3.1 on Vertex AI now retires "May 4, 2027 or later" (it was "November 17, 2026 or later").
+
+**Facebook and Instagram re-checked** (`config/social-platform-specs.json`)
+
+- The limits are unchanged and still marked reported: Meta's and Instagram's own help pages could not be read from here, and reporting from November 2026 agrees with the values. `verified_on` is 2026-12-01 and `review_by` moves to 2027-03-31.
+- `tests/test_ai_search_guidance.py` pinned Facebook's stamp to the 2026-10-28 re-read, which would block any later re-check; it now requires that date or later.
+
+**The weekly dated check covers the model registry**
+
+- `.github/workflows/dated-checks.yml` ran only the platform review dates. It now runs `tests/test_model_registry_dates.py` too, so a passed shutdown date or review date in the synced registry opens an issue instead of waiting for the next release.
+
 ## [4.7.0] - 2026-11-07
 
 ### Outside text stays data, and only the user starts a publish
