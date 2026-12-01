@@ -17,6 +17,10 @@ no plugin root on claude.ai) or a repo-level path that is neither in-skill
 nor declared in the manifest. claude.ai caps uploads at 200 files per skill;
 the cap is enforced from the manifest, not hardcoded here.
 
+The bundle's SKILL.md keeps only the frontmatter keys claude.ai accepts
+(UPLOAD_KEYS); Claude Code-only keys such as effort are dropped from the
+bundle's copy, never from the plugin's own SKILL.md.
+
 Zips are deterministic: fixed timestamps, sorted entries — rebuilding the
 same tree yields byte-identical assets.
 
@@ -51,6 +55,47 @@ FORBIDDEN_TOKEN = "CLAUDE_PLUGIN_ROOT"
 SKIP_NAMES = {"__pycache__", ".DS_Store", "Thumbs.db", "desktop.ini"}
 
 ZIP_EPOCH = (2020, 1, 1, 0, 0, 0)
+
+# The only SKILL.md frontmatter keys claude.ai's skill uploader accepts. The
+# plugin's own SKILL.md also sets Claude Code keys (effort, argument-hint,
+# disable-model-invocation) that claude.ai refuses and would ignore anyway,
+# so the bundle's copy keeps only these. The plugin copy is never changed.
+UPLOAD_KEYS = ("name", "description", "license", "compatibility",
+               "metadata", "allowed-tools")
+TOP_KEY_RE = re.compile(r"^([A-Za-z0-9_-]+)\s*:")
+
+
+def upload_safe_skill_md(text: str, skill: str) -> str:
+    """Return SKILL.md with only claude.ai's allowed frontmatter keys, LF line endings.
+
+    A top-level key owns every following indented or list line until the next
+    top-level key, so a dropped key's multi-line value goes with it and an
+    allowed block (metadata, allowed-tools) survives whole. The body is kept
+    as is. Refuses a SKILL.md without closed frontmatter, name and description.
+    """
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    if not lines or lines[0].strip() != "---":
+        raise SystemExit(f"error: {skill}: SKILL.md does not start with --- frontmatter")
+    try:
+        end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
+    except StopIteration:
+        raise SystemExit(f"error: {skill}: SKILL.md frontmatter is never closed with ---")
+
+    kept: list[str] = []
+    seen: set[str] = set()
+    keep = False
+    for line in lines[1:end]:
+        m = TOP_KEY_RE.match(line)
+        if m:
+            keep = m.group(1) in UPLOAD_KEYS
+            if keep:
+                seen.add(m.group(1))
+        if keep:
+            kept.append(line)
+    for required in ("name", "description"):
+        if required not in seen:
+            raise SystemExit(f"error: {skill}: SKILL.md frontmatter has no {required}")
+    return "\n".join(["---", *kept, *lines[end:]])
 
 
 def load_manifest() -> dict:
@@ -122,7 +167,11 @@ def build_skill(skill: str, extra_files: list[str], cap: int) -> Path:
             info = zipfile.ZipInfo(arcname, date_time=ZIP_EPOCH)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            zf.writestr(info, src.read_bytes())
+            if arcname == f"{skill}/SKILL.md":
+                data = upload_safe_skill_md(src.read_text(encoding="utf-8"), skill).encode("utf-8")
+            else:
+                data = src.read_bytes()
+            zf.writestr(info, data)
     return out
 
 

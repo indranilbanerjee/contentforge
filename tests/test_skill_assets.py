@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -163,6 +164,117 @@ class TestBuiltAssetShape(unittest.TestCase):
             self.manifest["claude_ai_upload_cap_files"])
         self.assertEqual(first, again.read_bytes(),
                          "builds must be deterministic for release provenance")
+
+
+# The only frontmatter keys claude.ai's skill uploader accepts. A bundle that
+# carries any other key (Claude Code's effort, argument-hint,
+# disable-model-invocation) is refused at upload. Kept here, apart from the
+# builder's own list, so the test does not just trust the code it checks.
+CLAUDE_AI_UPLOAD_KEYS = {"name", "description", "license", "compatibility",
+                         "metadata", "allowed-tools"}
+
+
+def _split_frontmatter(text: str):
+    """Return (top-level keys, body) of a SKILL.md, or (None, text) if no frontmatter."""
+    lines = text.splitlines(keepends=True)
+    if not lines or lines[0].strip() != "---":
+        return None, text
+    keys = []
+    for i, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            return keys, "".join(lines[i + 1:])
+        m = re.match(r"^([A-Za-z0-9_-]+)\s*:", line)
+        if m:
+            keys.append(m.group(1))
+    return None, text
+
+
+class TestUploadFrontmatter(unittest.TestCase):
+    """Every bundle's SKILL.md must carry only keys claude.ai accepts, while the
+    plugin's own SKILL.md keeps its Claude Code keys."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = _load_builder()
+        cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.old_dist = cls.mod.DIST
+        cls.mod.DIST = cls.tmp
+        cap = cls.manifest["claude_ai_upload_cap_files"]
+        cls.built = {}
+        for name, spec in cls.manifest["skills"].items():
+            out = cls.mod.build_skill(name, spec.get("extra_files", []), cap)
+            with zipfile.ZipFile(out) as zf:
+                cls.built[name] = zf.read(f"{name}/SKILL.md").decode("utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.mod.DIST = cls.old_dist
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_every_bundle_carries_only_upload_keys(self):
+        for name, text in self.built.items():
+            keys, _ = _split_frontmatter(text)
+            self.assertIsNotNone(keys, f"{name}.skill: SKILL.md has no closed frontmatter")
+            extra = set(keys) - CLAUDE_AI_UPLOAD_KEYS
+            self.assertEqual(extra, set(),
+                             f"{name}.skill carries keys claude.ai refuses: {sorted(extra)}")
+            self.assertIn("name", keys, f"{name}.skill lost its name")
+            self.assertIn("description", keys, f"{name}.skill lost its description")
+
+    def test_bundle_keeps_name_description_and_body(self):
+        for name, text in self.built.items():
+            src = (REPO / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            _, src_body = _split_frontmatter(src)
+            _, out_body = _split_frontmatter(text)
+            self.assertEqual(out_body, src_body, f"{name}.skill changed the skill body")
+            for key in ("name", "description"):
+                src_line = next(l for l in src.splitlines() if l.startswith(f"{key}:"))
+                self.assertIn(src_line, text.splitlines(),
+                              f"{name}.skill changed its {key} line")
+
+    def test_plugin_skill_md_is_left_alone(self):
+        # The plugin copy keeps Claude Code's keys; only the bundle drops them.
+        src_keys, _ = _split_frontmatter(
+            (REPO / "skills" / "cf-brief" / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("effort", src_keys,
+                      "cf-brief's own SKILL.md should still set effort for Claude Code")
+
+    def test_filter_drops_multiline_values_and_keeps_allowed_blocks(self):
+        # Plant: a dropped key with an indented continuation, plus allowed
+        # multi-line metadata and allowed-tools blocks that must survive whole.
+        planted = (
+            "---\n"
+            "name: planted\n"
+            "description: \"A planted skill.\"\n"
+            "effort: high\n"
+            "argument-hint: >\n"
+            "  [a folded hint\n"
+            "  over two lines]\n"
+            "disable-model-invocation: false\n"
+            "license: MIT\n"
+            "metadata:\n"
+            "  version: \"1.0\"\n"
+            "allowed-tools:\n"
+            "  - Read\n"
+            "---\n"
+            "\n# Body\n"
+        )
+        out = self.mod.upload_safe_skill_md(planted, "planted")
+        keys, body = _split_frontmatter(out)
+        self.assertEqual(keys, ["name", "description", "license", "metadata", "allowed-tools"])
+        self.assertNotIn("folded hint", out)
+        self.assertIn("  version: \"1.0\"\n", out)
+        self.assertIn("  - Read\n", out)
+        self.assertEqual(body, "\n# Body\n")
+
+    def test_filter_refuses_skill_md_without_frontmatter(self):
+        with self.assertRaises(SystemExit):
+            self.mod.upload_safe_skill_md("# No frontmatter here\n", "planted")
+
+    def test_filter_refuses_frontmatter_without_description(self):
+        with self.assertRaises(SystemExit):
+            self.mod.upload_safe_skill_md("---\nname: planted\neffort: low\n---\nBody\n", "planted")
 
 
 if __name__ == "__main__":
