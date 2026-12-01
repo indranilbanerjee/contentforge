@@ -385,39 +385,9 @@ Gate criteria and loop targets for every phase are defined once, in the **Pipeli
 
 Every pipeline run ends with a **Completion Card** showing scores, stats, and delivery status. This card is mandatory — it's shown in the conversation AND added as an appendix in the .docx file.
 
-**Example Completion Card** (SYNTHETIC EXAMPLE — fabricated for illustration; never reuse these numbers):
-```
-CONTENTFORGE — COMPLETION CARD
+A synthetic example card (fabricated numbers, never reuse them) is in `references/completion-card-example.md` in this skill's directory. Read it the first time you build a card in a session.
 
-Content:  "AI in Healthcare: Emerging Trends" | AcmeMed | Article | ✅ APPROVED
-
-Quality Score: 9.2/10 (Grade A+)
-  Content Quality:    9.5/10 ✅
-  Citation Integrity: 9.0/10 ✅
-  Brand Compliance:   9.5/10 ✅
-  SEO Performance:    8.8/10 ✅
-  Readability:        9.0/10 ✅
-
-Content Stats:
-  Words: 1,947 (target 1,500-2,000) ✅ | Citations: 14 sources ✅
-  Keyword placements: all critical positions ✅ | Readability: Grade 11.2 ✅
-  Burstiness: 0.78 (advisory) | AI Patterns: 0 remaining ✅ | Hallucinations: 0 ✅
-
-SEO Package:
-  Meta Title: 58 chars ✅ | Meta Description: 152 chars ✅
-  Internal Links: 4 applied | Feature Image: generated (user-approved)
-
-Pipeline: 0 loops | Guardrails: verified | Run: {run_id}
-
-Delivery:
-  .docx: ✅ Generated
-  Local: ✅ <published_path from local-tracker.py, e.g. ~/Documents/ContentForge/acmemed/article/2026-10/ai-in-healthcare-emerging-trends.docx>
-  Drive: ✅ uploaded (if configured) | Tracking: ✅ updated
-
-Next: /contentforge:publish | /contentforge:social-adapt | /contentforge:translate | /contentforge:cf-variants
-```
-
-**The orchestrator MUST append three deficiency/advisory lines to every generated Completion Card** (omitted from the synthetic example above only because their content is run-specific and often conditional — they sit immediately adjacent to that fenced example by design; do not skip them):
+**The orchestrator MUST append three deficiency/advisory lines to every generated Completion Card** (left out of the synthetic example only because their content is run-specific and often conditional; do not skip them):
 
 - **Internal linking:** {deep_links} deep / {homepage_links} homepage links (source: {inventory_source}){IF homepage-only: " — ⚠ HOMEPAGE-ONLY INTERNAL LINKING: deep service pages exist but are not linked"}
 - **AI-detectability (advisory):** {advisory_rating} — {flag_count} signals flagged (details in Quality Appendix; never a publish gate)
@@ -445,29 +415,9 @@ Readability is gated at ±0.5 grade of the content-type target (verified via `te
 
 ## Brand Profile Setup
 
-**Before using ContentForge**, create a brand profile:
-
-```
-/contentforge:cf-style-guide
-```
-
-Provide your brand name, industry, voice guidelines (or share existing documents/URLs), and ContentForge generates the profile JSON automatically.
-
-**Alternatively**, copy `config/brand-registry-template.json` and fill in manually.
+No brand profile yet? Read `references/brand-profile-setup.md` in this skill's directory: it covers `/contentforge:cf-style-guide`, the template, and what a profile holds.
 
 **Canonical profile location:** `~/.claude-marketing/{brand-slug}/Brand-Guidelines/{BrandName}-brand-profile.json`, where the brand slug is lowercase alphanumerics + hyphens. Resolution order: local file first, then Drive cache (Cowork).
-
-**Brand Profile Includes:**
-- Voice & Tone (authoritative, conversational, technical, witty)
-- Terminology (approved terms, banned phrases)
-- Style Guide (formatting preferences, citation style)
-- Guardrails (topics to avoid, compliance requirements)
-- Industry Context (Pharma, BFSI, Healthcare, Legal)
-- Personality Profile (authoritative, conversational, technical, witty)
-
-**Brand profiles are cached** (SHA256 hash) so repeat runs skip re-parsing.
-
-See the [User Guide](../../docs/USER-GUIDE.md#4-setting-up-your-brand-profile) for detailed setup instructions.
 
 ## Quality Assurance
 
@@ -511,16 +461,7 @@ Content is flagged for human review if:
 
 ## Requirements
 
-### MCP Integrations (Optional)
-- **Google Sheets** — Requirement intake for batch processing, quality tracking
-- **Google Drive** — Brand knowledge vault, output .docx storage
-- **Webflow/WordPress** — Direct CMS publishing via `/contentforge:publish`
-
-Run `/contentforge:cf-integrations` to check your connector status. Run `/contentforge:cf-connect <name>` for setup guides.
-
-### Environment
-- Claude Code or Cowork (latest version)
-- Internet connection for Phase 1 web research — or `--sources=` in No-Web Mode
+Optional connectors: **Google Sheets** (requirement intake for batch processing, quality tracking), **Google Drive** (brand knowledge vault, output .docx storage) and **Webflow/WordPress** (CMS publishing via `/contentforge:publish`). Run `/contentforge:cf-integrations` to check your connector status and `/contentforge:cf-connect <name>` for setup guides. Needs Claude Code or Cowork (latest version), and an internet connection for Phase 1 web research, or `--sources=` in No-Web Mode.
 
 ## Troubleshooting
 
@@ -535,17 +476,6 @@ Run `/contentforge:cf-integrations` to check your connector status. Run `/conten
 - **Sequential phases** — the pipeline is strictly ordered; each gate consumes the previous phase's artifact
 - **Depth takes time** — the pipeline cannot be rushed without compromising quality (use `--title` and `--sources` to shave the interactive steps)
 - **Best with brand profile** — No-Brand Mode works but the Brand Compliance dimension is SKIPPED and the run is flagged for manual review
-
-## Related Skills
-
-- **[/contentforge:batch-process](../batch-process/SKILL.md)** — Queue 10-50+ pieces through the same pipeline
-- **[/contentforge:content-refresh](../content-refresh/SKILL.md)** — Update old content with fresh data
-- **[/contentforge:cf-variants](../cf-variants/SKILL.md)** — A/B test headline/hook/CTA variations
-- **[/contentforge:cf-analytics](../cf-analytics/SKILL.md)** — Track quality scores and performance
-- **[/contentforge:social-adapt](../cf-social-adapt/SKILL.md)** — Transform article into social media posts
-- **[/contentforge:publish](../cf-publish/SKILL.md)** — Publish to Webflow/WordPress
-- **[/contentforge:translate](../cf-translate/SKILL.md)** — Translate preserving brand voice
-- **[/contentforge:content-brief](../cf-brief/SKILL.md)** — Generate research-backed content briefs
 
 ---
 

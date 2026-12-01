@@ -341,97 +341,11 @@ Tracking Sheet Updated:
 
 ## Fallback: HTML Export Mode
 
-When no CMS connector is available, generate a standalone HTML file.
-
-### What Gets Generated
-
-```
-Output: ~/.claude-marketing/{brand-slug}/output/publish-exports/ai-in-healthcare-2026-trends.html
-
-HTML Export includes:
-- Full article content in clean, semantic HTML5
-- Inline CSS for typography (portable, no external dependencies)
-- Meta tags in <head> (title, description, OG tags, Twitter cards)
-- Schema.org Article markup (JSON-LD)
-- Featured image with alt text
-- Responsive formatting (mobile-friendly)
-- Copy-paste ready for any CMS
-```
-
-### HTML Export File Structure
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>AI in Healthcare: 2026 Trends and Predictions</title>
-  <meta name="description" content="Explore how AI is transforming...">
-  <meta property="og:title" content="AI in Healthcare: 2026 Trends...">
-  <meta property="og:description" content="Explore how AI is transforming...">
-  <meta property="og:image" content="hero-ai-healthcare.jpg">
-  <script type="application/ld+json">
-    { "@context": "https://schema.org", "@type": "Article", ... }
-  </script>
-</head>
-<body>
-  <article>
-    <h1>AI in Healthcare: 2026 Trends and Predictions</h1>
-    <!-- Full formatted article content -->
-  </article>
-</body>
-</html>
-```
-
-### Manual Upload Instructions
-
-```
-HTML Export Complete
-===================================================
-File: ~/.claude-marketing/{brand-slug}/output/publish-exports/ai-in-healthcare-2026-trends.html
-Size: 48 KB
-
-Manual Upload Instructions:
-1. Open your CMS dashboard
-2. Create a new blog post / article
-3. Switch to HTML/code view
-4. Copy the contents of the <article> tag
-5. Paste into the content editor
-6. Copy meta title and description from the <head> section
-7. Upload featured image separately
-8. Set URL slug to: ai-in-healthcare-2026-trends
-9. Preview and publish
-
-Alternatively, connect your CMS for direct publishing:
-  /contentforge:cf-connect webflow
-  /contentforge:cf-connect wordpress
-===================================================
-```
+When no CMS connector is set up, or the user asks for files instead of a live publish, read `references/html-export.md` in this skill's directory and follow it: what gets generated, the file layout, and the manual upload steps.
 
 ## Output Example
 
-**SYNTHETIC EXAMPLE — fabricated for illustration. Successful publish:**
-```
-CONTENTFORGE PUBLISH COMPLETE
-===================================================
-
-Content: AI in Healthcare: 2026 Trends
-Platform: Webflow
-Status: Published (LIVE)
-URL: https://acme-corp.webflow.io/blog/ai-in-healthcare-2026-trends
-
-Quality Score: 9.2/10
-Word Count: 1,947
-Meta Tags: All present and verified
-Images: 3 loaded
-Verification: 14/14 checks passed
-
-Tracking Sheet: Updated (Row 5)
-Published At: 2026-07-25 14:30:00
-
-===================================================
-Content is live and verified. No further action required.
-```
+An example of what the user sees after a publish is in `references/output-example.md` in this skill's directory.
 
 ## Error Handling
 
