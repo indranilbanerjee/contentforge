@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.7.2] - 2026-12-01
+
+### The claude.ai upload files keep only the keys claude.ai accepts, and no hook file ships
+
+Upgrading: nothing migrates. If you upload the hero skills to claude.ai, download the five `.skill` files from this release; the older ones carry keys the uploader refuses.
+
+**The five hero `.skill` uploads** (`scripts/build-skill-assets.py`)
+
+- claude.ai's skill uploader accepts six frontmatter keys: `name`, `description`, `license`, `compatibility`, `metadata` and `allowed-tools`. Claude Code's skills docs say any other key makes the upload fail with a hard error, and the Agent Skills specification lists the same six (both read 2026-12-01; no upload was tried here). The bundles copied each SKILL.md as it is, so all five carried Claude Code's `effort` and `argument-hint`, and two also carried `disable-model-invocation`.
+- Each bundle's SKILL.md now keeps only the six keys, whole (multi-line values included), with the body unchanged. The plugin's own SKILL.md keeps its Claude Code keys. The bundle's SKILL.md also uses LF line endings, so a build on Windows matches the release build.
+- `tests/test_skill_assets.py` checks every built bundle against its own copy of the six keys, that the name, description and body survive, and that the plugin copy still sets `effort`; it plants multi-line values and a missing description.
+
+**No hook file ships**
+
+- ContentForge ships no hooks, but it shipped an empty `hooks/hooks.json`. Claude Code and Codex both load that file by default, and OpenAI's plugin directory refuses plugins with lifecycle hooks (developers.openai.com/plugins/build/plugins, read 2026-12-01), so the empty file is gone. `hooks/README.md` (why) and `hooks-reference.example.json` (the old set) stay. A test fails if the file comes back.
+
+**The model registry, synced from Digital Marketing Pro 3.44.0** (Anthropic's models overview and model deprecations, read 2026-12-01)
+
+- Claude Fable 5.2 and Claude Mythos 5.2 are new entries: both Active since 2026-11-09, retirement not sooner than 2027-11-09. Mythos 5.2 is limited to organizations Anthropic has verified. Fable 5.1 left the latest-models table, so it is `supported`, not `current`. ContentForge calls none of them by name.
+
+**Docs**
+
+- The README names the one Claude Code workflow, `/contentforge:audit-library`, and says that on the Pro plan it must first be turned on in the Dynamic workflows row of `/config` (code.claude.com/docs/en/workflows, read 2026-12-01).
+- `plugin.yaml` and `__init__.py` said "Tested against: Hermes Desktop v0.15.2"; they now say written for v0.15.2 and not re-tested on later Hermes releases.
+
 ## [4.7.1] - 2026-12-01
 
 ### Model and platform dates re-read at the source, and a weekly check that covers the model registry
