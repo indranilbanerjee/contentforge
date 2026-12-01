@@ -12,7 +12,7 @@ Validates the plugin environment:
 - Checks Google integration status (credentials, pip packages)
 
 Invocation: run manually (`python scripts/setup.py`) or from setup docs /
-skills. NOTE: hooks/hooks.json ships empty as of v3.9.0, so this script is
+skills. NOTE: ContentForge ships no hooks (none since v3.9.0), so this script is
 NOT wired to a SessionStart hook — earlier docstrings claiming that were
 stale.
 """

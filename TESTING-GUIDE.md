@@ -123,7 +123,7 @@ python ${CLAUDE_PLUGIN_ROOT}/scripts/plugin-metadata.py --section all-with-envir
 - [ ] `templates/` — 14 template files
 - [ ] `utilities/` — 6 utility files
 - [ ] No `.mcp.json` ships (it is gitignored), on purpose: zero auto-connecting servers; the opt-in catalog is `.mcp.json.connectors-reference`
-- [ ] `hooks/hooks.json` — `"hooks": {}` (zero active hooks by design)
+- [ ] No `hooks/hooks.json` ships (zero active hooks by design; `hooks/` holds only the README and the reference example)
 
 ---
 
@@ -583,7 +583,7 @@ Verify `config/brand-registry-template.json`:
 **Test:** Install the plugin, then work in an unrelated project (not content production).
 
 **Expected:**
-- [ ] `hooks/hooks.json` contains an empty `"hooks": {}` object
+- [ ] There is no `hooks/hooks.json` (removed in 4.7.2)
 - [ ] No ContentForge output appears on session start
 - [ ] Nothing from ContentForge runs on Write/Edit in an unrelated repo
 - [ ] No added latency or token cost outside ContentForge workflows
@@ -594,7 +594,7 @@ Verify `config/brand-registry-template.json`:
 
 **Expected:**
 - [ ] Documents the pre-v3.9.0 hooks with a rationale note for each
-- [ ] Is **not** loaded by the plugin — copying an entry into `hooks/hooks.json` is an explicit opt-in
+- [ ] Is **not** loaded by the plugin; copying an entry into your own Claude Code settings is an explicit opt-in
 - [ ] Re-enabling one entry does not re-enable the others
 
 ### 8.3 Hallucination detection still happens — inside the pipeline

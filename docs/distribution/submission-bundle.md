@@ -97,4 +97,4 @@ ritual).
 - Scripts require Python 3.10+ (3.10 reached end of life on 2026-10-01; ContentForge moves to 3.11 once Claude's Cowork environment does, and setup warns on 3.10); charts/cards need matplotlib + pillow
   (nothing is installed automatically; a missing package prints its pinned install command).
 
-> **ChatGPT directory ZIP (checked 2026-10-04):** OpenAI's submission rules state "No app references or lifecycle hooks permitted." Our `hooks/hooks.json` is empty, but leave the `hooks/` directory out of the uploaded ZIP to remove any ambiguity. Requires a verified identity and the org permission "Apps Management Write". Source: https://developers.openai.com/plugins/deploy/submission
+> **ChatGPT directory ZIP (checked 2026-10-04):** OpenAI's submission rules state "No app references or lifecycle hooks permitted." No `hooks/hooks.json` ships since 4.7.2; leaving the `hooks/` directory (rationale and reference example only) out of the uploaded ZIP still removes any ambiguity. Requires a verified identity and the org permission "Apps Management Write". Source: https://developers.openai.com/plugins/deploy/submission

@@ -42,7 +42,7 @@ ContentForge is an open-source content lifecycle system — turn a one-line topi
 - `agents/<name>.md` — 13 specialist agent definitions (Claude Code subagent format; on Codex convert to TOML).
 - `commands/<name>.md` — Claude Code slash commands (`/contentforge:<name>`).
 - `scripts/*.py` — Python helpers. Key: `generate-docx.py`, `checkpoint-manager.py`, `drive-sync-state.py`, `detect-drive-mcp.py`, `plugin-metadata.py`, `connector-status.py`, `harvest-brand-pages.py`, `text-metrics.py`.
-- `hooks/hooks.json` — `{"hooks":{}}` (zero global hooks).
+- `hooks/`: no hook file ships (zero hooks; removed in 4.7.2): `README.md` says why, and `hooks-reference.example.json` keeps the old set for anyone who opts in.
 - `.mcp.json` — not shipped (gitignored): zero auto-connecting MCPs. The opt-in catalog is `.mcp.json.connectors-reference`.
 - `templates/` + `config/` — pipeline configuration, content-type structures, voice patterns, brand profile template, humanization catalogue (43-pattern catalog).
 - `references/ai-detection-signals.md` — internalized AI-detector knowledge base (what detectors measure, why grounding beats tricks, the two hard guardrails).

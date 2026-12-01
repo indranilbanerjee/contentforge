@@ -1438,7 +1438,7 @@ contentforge/
 │   └── model_registry.json        # Curated model catalog (data, not a script)
 │
 ├── hooks/
-│   ├── hooks.json                 # Empty by design — ContentForge ships zero active hooks
+│   ├── README.md                  # Why ContentForge ships no hooks (no hooks.json since 4.7.2)
 │   └── hooks-reference.example.json # The prior hook set, documented for opt-in
 │
 └── docs/

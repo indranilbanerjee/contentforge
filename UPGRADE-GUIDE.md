@@ -274,7 +274,7 @@ New Step 7: AI Overview Optimization — structures content for Google AI Overvi
 
 v3.0.0 introduces a `scripts/` directory with Python utilities:
 
-- **`setup.py`** — Run it manually (`python scripts/setup.py`, from the plugin folder) when you want to check your install. Validates Python version, reports paths, checks `.mcp.json`. It does **not** run on its own — ContentForge has shipped an empty `hooks.json` since v3.9.0, so nothing fires at session start
+- **`setup.py`** — Run it manually (`python scripts/setup.py`, from the plugin folder) when you want to check your install. Validates Python version, reports paths, checks `.mcp.json`. It does **not** run on its own — ContentForge has shipped no active hooks since v3.9.0 (and no hook file at all since 4.7.2), so nothing fires at session start
 - **`connector-status.py`** — Registry of 29 connectors across 14 categories. Powers `/contentforge:cf-integrations` and `/contentforge:cf-connect`
 
 **Requirements:** Python 3.10+ (the Cowork VM has 3.10)
