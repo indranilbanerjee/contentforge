@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.7.3] - 2026-12-02
+
+### The two longest skills keep their load-when-needed material in reference files
+
+Upgrading: nothing migrates.
+
+**Skill length** (Anthropic's skill authoring guidance keeps a SKILL.md body under 500 lines)
+
+- `contentforge` was 564 lines and `cf-publish` 529. Material that is read only when it is needed now sits in each skill's own `references/` folder, word for word, with a one-line pointer where it was:
+  - `contentforge`: the synthetic example Completion Card (`references/completion-card-example.md`) and the brand profile setup steps (`references/brand-profile-setup.md`). The Related Skills list is gone, since Integration with Other Skills lists the same skills, and Requirements is one paragraph.
+  - `cf-publish`: the HTML export fallback (`references/html-export.md`) and the example of what a publish shows (`references/output-example.md`).
+- What every run must follow stays inline: the three lines the orchestrator MUST append to every Completion Card, the canonical brand profile location, and the publish error rules (rate limit, re-authentication, oversized payload, duplicate slug, image upload).
+- `contentforge` is now 494 lines and `cf-publish` 443. No skill in the plugin is over 500.
+
 ## [4.7.2] - 2026-12-01
 
 ### The claude.ai upload files keep only the keys claude.ai accepts, and no hook file ships

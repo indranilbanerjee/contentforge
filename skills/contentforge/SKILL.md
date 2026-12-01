@@ -385,7 +385,7 @@ Gate criteria and loop targets for every phase are defined once, in the **Pipeli
 
 Every pipeline run ends with a **Completion Card** showing scores, stats, and delivery status. This card is mandatory — it's shown in the conversation AND added as an appendix in the .docx file.
 
-A synthetic example card (fabricated numbers, never reuse them) is in `references/completion-card-example.md` in this skill's directory. Read it the first time you build a card in a session.
+A synthetic example card (fabricated numbers, never reuse them) is in `references/completion-card-example.md` (in this skill's directory). Read it the first time you build a card in a session.
 
 **The orchestrator MUST append three deficiency/advisory lines to every generated Completion Card** (left out of the synthetic example only because their content is run-specific and often conditional; do not skip them):
 
@@ -415,7 +415,7 @@ Readability is gated at ±0.5 grade of the content-type target (verified via `te
 
 ## Brand Profile Setup
 
-No brand profile yet? Read `references/brand-profile-setup.md` in this skill's directory: it covers `/contentforge:cf-style-guide`, the template, and what a profile holds.
+No brand profile yet? Read `references/brand-profile-setup.md` (in this skill's directory): it covers `/contentforge:cf-style-guide`, the template, and what a profile holds.
 
 **Canonical profile location:** `~/.claude-marketing/{brand-slug}/Brand-Guidelines/{BrandName}-brand-profile.json`, where the brand slug is lowercase alphanumerics + hyphens. Resolution order: local file first, then Drive cache (Cowork).
 

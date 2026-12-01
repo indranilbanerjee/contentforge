@@ -8,16 +8,16 @@ Run `/contentforge:create-content` against each topic. The 10-phase pipeline pro
 
 Open-source enterprise content production system — **22 skills · 13 specialist agents · 10 quality gates · 43-pattern AI-detection humanizer · a run auditor that re-derives every gate before a run may call itself finished · 30 Python scripts (stdlib; the few optional packages are pinned and never auto-installed)**. Built for marketing teams producing high volumes of long-form content that needs brand voice consistency, citation integrity, and an internal-link strategy that turns content into a funnel. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** (xAI Build CLI) + 35+ Agent Skills platforms — with hero skills uploadable to **claude.ai (web)** as `.skill` release assets. Created by [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-[![Version](https://img.shields.io/badge/version-4.7.2-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.7.3-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/indranilbanerjee/contentforge?style=flat&logo=github&color=yellow)](https://github.com/indranilbanerjee/contentforge/stargazers)
 [![Tests](https://img.shields.io/badge/tests-1066%2F1066%20passing-brightgreen.svg)](tests/)
-[![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#supported-surfaces-v472)
+[![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#supported-surfaces-v473)
 [![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Article%2050%20ready-darkred.svg)](docs/c2pa-production-cert.md)
 
 [![Built by Indranil "Neel" Banerjee — Neelverse Marketing Suite — Sponsor this project](docs/assets/author-banner.svg)](https://github.com/sponsors/indranilbanerjee)
 
-> 🆕 **Just shipped — v4.7.2 (December 1, 2026): the claude.ai upload files keep only the keys claude.ai accepts, and no hook file ships.** [Release notes](#release-notes) · [Changelog](CHANGELOG.md)
+> 🆕 **Just shipped — v4.7.3 (December 2, 2026): the two longest skills keep their load-when-needed material in reference files.** [Release notes](#release-notes) · [Changelog](CHANGELOG.md)
 
 ```bash
 # Install in Claude Code 2.1.292 or newer (one command, run in your terminal):
@@ -208,7 +208,7 @@ Most AI writing tools produce one draft, in one tone, with no quality gates, and
 
 ---
 
-## Supported surfaces (v4.7.2)
+## Supported surfaces (v4.7.3)
 
 | Platform | Install command | Manifest path | Status |
 |---|---|---|---|
@@ -835,6 +835,8 @@ ContentForge is part of a three-plugin suite by [Indranil Banerjee](https://indr
 ---
 
 ## Release notes
+
+**v4.7.3 (2026-12-02)**: **The two longest skills keep their load-when-needed material in reference files.** `contentforge` (564 lines) and `cf-publish` (529) were over the 500-line body that Anthropic's skill authoring guidance sets. The example Completion Card, the brand profile setup steps, the HTML export fallback and the example publish output now sit word for word in each skill's `references/` folder, with a pointer where they were. What every run must follow stays inline: the lines the orchestrator must append to every Completion Card, the canonical brand profile location and the publish error rules. The two skills are now 494 and 443 lines.
 
 **v4.7.2 (2026-12-01)**: **The claude.ai upload files keep only the keys claude.ai accepts, and no hook file ships.** The five hero `.skill` files copied each SKILL.md as it is, so they carried Claude Code's `effort` and `argument-hint` (two also `disable-model-invocation`), and Claude Code's skills docs say claude.ai's uploader refuses any key outside `name`, `description`, `license`, `compatibility`, `metadata` and `allowed-tools`. Each bundle's SKILL.md now keeps only those six; the plugin's own SKILL.md is unchanged, and a test checks every bundle. Download the five files from this release before uploading. The empty `hooks/hooks.json` is gone, since Claude Code and Codex load it by default and OpenAI's directory refuses plugins with hooks. The registry adds Claude Fable 5.2 and Mythos 5.2, and the README now says the `audit-library` workflow needs the Dynamic workflows row turned on in `/config` on the Pro plan.
 

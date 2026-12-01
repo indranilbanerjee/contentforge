@@ -341,11 +341,11 @@ Tracking Sheet Updated:
 
 ## Fallback: HTML Export Mode
 
-When no CMS connector is set up, or the user asks for files instead of a live publish, read `references/html-export.md` in this skill's directory and follow it: what gets generated, the file layout, and the manual upload steps.
+When no CMS connector is set up, or the user asks for files instead of a live publish, read `references/html-export.md` (in this skill's directory) and follow it: what gets generated, the file layout, and the manual upload steps.
 
 ## Output Example
 
-An example of what the user sees after a publish is in `references/output-example.md` in this skill's directory.
+An example of what the user sees after a publish is in `references/output-example.md` (in this skill's directory).
 
 ## Error Handling
 
