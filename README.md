@@ -429,6 +429,8 @@ These 9 commands are the user-facing entry points:
 
 > Slash command syntax is canonical `/<plugin-name>:<command>` — the older `/cf:` shortcuts no longer work as of v3.9.3.
 
+**One workflow (Claude Code):** `/contentforge:audit-library` freshness-audits a list of published URLs in parallel and records one audit to the ledger (`workflows/audit-library.js`); topic gaps and retire calls stay with `cf-audit`. Workflows run on every paid plan in the Claude Code CLI, Desktop app and IDE extensions, and Claude Code asks you before each run. **On the Pro plan, first turn on the Dynamic workflows row in `/config`.** On other hosts, use `cf-audit`.
+
 ---
 
 ## Skills (run via the Skill tool — superset of commands)
