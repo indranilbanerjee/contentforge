@@ -108,6 +108,16 @@ claude plugin install contentforge --marketplace indranilbanerjee/neels-plugins
 
 > ⚠ `/plugin` slash commands work **only in Claude Code (CLI + IDE extension)**. They do NOT work in Cowork, Claude.ai web, or Claude Desktop — use UI navigation in those environments. The `/contentforge:*` skills (like `/contentforge:create-content`) work in all environments where plugins are loaded; only the `/plugin` management family is Claude-Code-only.
 
+**Keep it on only in the folders that need it.** Claude Code loads an installed plugin in every session. To have ContentForge only where you do that work, switch it off for your user, then on for each folder that needs it:
+
+```
+claude plugin disable contentforge@neels-plugins --scope user
+cd "path/to/your/project"
+claude plugin enable contentforge@neels-plugins --scope local
+```
+
+Repeat the last two lines in each folder that needs it. The switch is saved in that folder's `.claude/settings.local.json`, which stays out of git. The Claude desktop app's Code tab reads the same settings.
+
 ### 2. Turn on auto-update (one-time, recommended)
 
 **Third-party marketplaces — including this one — have auto-update OFF by default in Claude Code.** When a newer version is on the marketplace and you're still running an older one, nothing tells you. There's no banner, no badge, no notification. So the first thing to do after install is enable updates:
