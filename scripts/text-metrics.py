@@ -856,10 +856,72 @@ def structure_scan(md_text: str) -> dict:
     }
 
 
+# Structure the humanizer must keep exactly (Phase 6.5 Step 6.4): a table stays a table,
+# a numbered list stays numbered, a question header stays a question. Bullet lists are
+# reported but may change, since prose may legitimately absorb or split them.
+PROTECTED_STRUCTURE = ("qa_headers", "numbered_lists", "tables", "definition_patterns")
+KEYWORD_COUNT_TOLERANCE = 2
+
+
+def compare(before: dict, after: dict) -> dict:
+    """What a later draft lost against an earlier one (Phase 6.5 against Phase 6): the
+    primary keyword's count (within +/-2), each keyword placement, and the count of every
+    protected structural element. `lost` names each loss in words the humanizer can act
+    on; `ok` is true when nothing was lost. The readability move is reported, not judged."""
+    checks, lost = {}, []
+    if before.get("keyword"):
+        b, a = before["keyword_count"], after["keyword_count"]
+        ok = abs(a - b) <= KEYWORD_COUNT_TOLERANCE
+        checks["keyword_count"] = {"before": b, "after": a, "ok": ok}
+        if not ok:
+            lost.append(f"primary keyword count moved from {b} to {a} (allowed: +/-{KEYWORD_COUNT_TOLERANCE})")
+        for name, b in before["keyword_placements"].items():
+            a = after["keyword_placements"].get(name)
+            ok = (a or 0) >= b if isinstance(b, int) and not isinstance(b, bool) else bool(a) or not b
+            checks[f"placement:{name}"] = {"before": b, "after": a, "ok": ok}
+            if not ok:
+                lost.append(f"keyword placement {name}: {b} before, {a} after")
+    for name in PROTECTED_STRUCTURE:
+        b, a = before["structured_elements"].get(name, 0), after["structured_elements"].get(name, 0)
+        ok = a == b
+        checks[f"structure:{name}"] = {"before": b, "after": a, "ok": ok}
+        if not ok:
+            lost.append(f"{name}: {b} before, {a} after (must match)")
+    return {"ok": not lost, "lost": lost, "checks": checks,
+            "fk_grade": {"before": before.get("fk_grade"), "after": after.get("fk_grade")},
+            "bullet_lists": {"before": before["structured_elements"].get("bullet_lists", 0),
+                             "after": after["structured_elements"].get("bullet_lists", 0)}}
+
+
+_SCORECARD_RE = re.compile(r"^(?:-{3,}\s*\n\s*)?#{1,3}\s+[^\n]*\b(scorecard|meta tags|quality gate)\b", re.I | re.M)
+
+
+def article_body(md_text: str) -> str:
+    """The article alone: Phase 6's file carries the SEO scorecard and meta tags after
+    the draft, with their own tables and keyword mentions, which the humanized draft
+    (article body only) does not."""
+    m = _SCORECARD_RE.search(md_text)
+    return md_text[:m.start()] if m else md_text
+
+
+def _read_draft(path: Path) -> str:
+    if not path.is_file():
+        _common.finish({"error": f"file not found: {path}",
+                        "recovery": "Pass the path to the phase artifact, e.g. the Phase 6.5 humanized draft."})
+    try:
+        # utf-8-sig: a draft saved with a byte-order mark (PowerShell 5.1, Notepad) must not echo U+FEFF into the first flagged sentence
+        return path.read_text(encoding="utf-8-sig", errors="replace")
+    except OSError as exc:
+        _common.finish({"error": f"could not read {path}: {exc}"})
+
+
 def main():
     parser = argparse.ArgumentParser(description="ContentForge text metrics (burstiness, FK grade, keyword placement, structure)")
     parser.add_argument("--file", required=True, help="Markdown (or plain text) file to analyze")
     parser.add_argument("--keyword", default=None, help="Primary keyword for placement/density checks")
+    parser.add_argument("--compare-to", default=None, metavar="EARLIER_DRAFT",
+                        help="Also report what --file lost against this earlier draft (keyword count and "
+                             "placements, protected structure): the Phase 6.5 preservation check")
     parser.add_argument("--ai-tell-scan", action="store_true",
                          help="Add the deterministic AI-tell detector-signal proxy scan (advisory only)")
     parser.add_argument("--structure-scan", action="store_true",
@@ -867,20 +929,18 @@ def main():
     args = parser.parse_args()
 
     path = Path(args.file).expanduser()
-    if not path.is_file():
-        _common.finish({"error": f"file not found: {path}",
-                        "recovery": "Pass the path to the phase artifact, e.g. the Phase 6.5 humanized draft."})
-    try:
-        # utf-8-sig: a draft saved with a byte-order mark (PowerShell 5.1, Notepad) must not echo U+FEFF into the first flagged sentence
-        text = path.read_text(encoding="utf-8-sig", errors="replace")
-    except OSError as exc:
-        _common.finish({"error": f"could not read {path}: {exc}"})
+    text = _read_draft(path)
 
     result = analyze(text, keyword=args.keyword)
     if args.ai_tell_scan:
         result["ai_tell_scan"] = ai_tell_scan(text)
     if args.structure_scan:
         result["structure_scan"] = structure_scan(text)
+    if args.compare_to:
+        earlier = Path(args.compare_to).expanduser()
+        result["preservation"] = compare(analyze(article_body(_read_draft(earlier)), keyword=args.keyword),
+                                         analyze(article_body(text), keyword=args.keyword))
+        result["preservation"]["compared_to"] = str(earlier)
     result["file"] = str(path)
     _common.finish(result)
 
