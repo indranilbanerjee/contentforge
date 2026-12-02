@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [4.8.0] - 2026-12-02
+
+Upgrading: nothing migrates. `run-audit.py` now fails an unfinished run whose Phase 6.5 saved no review sheet or pattern-hits file; a finalized run without them reads N/A (see [UPGRADE-GUIDE.md](UPGRADE-GUIDE.md)).
 
 ### The run audit checks the humanizer's review sheet and pattern-hits file
 

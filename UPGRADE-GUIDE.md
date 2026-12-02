@@ -1,5 +1,12 @@
 # ContentForge Upgrade Guide
 
+## Upgrading 4.7.3 → 4.8.0
+
+**Nothing migrates. One check is new.**
+
+- `scripts/run-audit.py` fails an unfinished run whose Phase 6.5 is complete but saved no `phase-6.5-review-sheet.html` or no `phase-6.5-pattern-hits.json` (a flat `{pattern id: count}` object). A missing sheet needs no re-run: `build_review_sheet.py` builds it from the saved article. A finalized run without them reads N/A, because a finalized run is history.
+- The humanizer's keyword and structure check now runs in code (`text-metrics.py --compare-to`); its rules are unchanged.
+
 ## Upgrading 4.6.1 → 4.7.0 (security review)
 
 **Nothing migrates. Two behaviours change.**
