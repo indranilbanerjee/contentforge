@@ -857,9 +857,13 @@ def structure_scan(md_text: str) -> dict:
 
 
 # Structure the humanizer must keep exactly (Phase 6.5 Step 6.4): a table stays a table,
-# a numbered list stays numbered, a question header stays a question. Bullet lists are
-# reported but may change, since prose may legitimately absorb or split them.
-PROTECTED_STRUCTURE = ("qa_headers", "numbered_lists", "tables", "definition_patterns")
+# a numbered list stays numbered, a question header stays a question. Bullet lists and
+# definition sentences are reported, not judged: prose may legitimately absorb or split a
+# bullet list, and the definition count is a heuristic that also fires on stock openers
+# ("X is an essential tool") a humanizer should rewrite. The manifest's named definition
+# snippets are still the humanizer's to keep.
+PROTECTED_STRUCTURE = ("qa_headers", "numbered_lists", "tables")
+REPORTED_STRUCTURE = ("bullet_lists", "definition_patterns")
 KEYWORD_COUNT_TOLERANCE = 2
 
 
@@ -889,8 +893,8 @@ def compare(before: dict, after: dict) -> dict:
             lost.append(f"{name}: {b} before, {a} after (must match)")
     return {"ok": not lost, "lost": lost, "checks": checks,
             "fk_grade": {"before": before.get("fk_grade"), "after": after.get("fk_grade")},
-            "bullet_lists": {"before": before["structured_elements"].get("bullet_lists", 0),
-                             "after": after["structured_elements"].get("bullet_lists", 0)}}
+            **{name: {"before": before["structured_elements"].get(name, 0),
+                      "after": after["structured_elements"].get(name, 0)} for name in REPORTED_STRUCTURE}}
 
 
 _SCORECARD_RE = re.compile(r"^(?:-{3,}\s*\n\s*)?#{1,3}\s+[^\n]*\b(scorecard|meta tags|quality gate)\b", re.I | re.M)
@@ -921,7 +925,7 @@ def main():
     parser.add_argument("--keyword", default=None, help="Primary keyword for placement/density checks")
     parser.add_argument("--compare-to", default=None, metavar="EARLIER_DRAFT",
                         help="Also report what --file lost against this earlier draft (keyword count and "
-                             "placements, protected structure): the Phase 6.5 preservation check")
+                             "placements, question headers, numbered lists, tables): the Phase 6.5 preservation check")
     parser.add_argument("--ai-tell-scan", action="store_true",
                          help="Add the deterministic AI-tell detector-signal proxy scan (advisory only)")
     parser.add_argument("--structure-scan", action="store_true",

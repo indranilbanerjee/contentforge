@@ -1,0 +1,18 @@
+{
+  "run_id": "{run_id}",
+  "generated_by": "phase-6",
+  "protected_elements": [
+    {"type": "qa_block", "name": "What is an invoice reminder?", "location": "section-1", "count": 1},
+    {"type": "definition_snippet", "name": "invoice reminder definition", "location": "section-1-paragraph-1", "count": 1},
+    {"type": "comparison_table", "name": "Tone by stage table", "location": "section-3", "count": 1},
+    {"type": "numbered_step_list", "name": "When to send - 3 steps", "location": "section-2", "count": 1}
+  ],
+  "totals": {
+    "qa_block": 1,
+    "definition_snippet": 1,
+    "comparison_table": 1,
+    "numbered_step_list": 1,
+    "faq_header": 0,
+    "structured_elements_total": 4
+  }
+}

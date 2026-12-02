@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### The humanizer's keyword and structure check can run in code
+
+- `scripts/text-metrics.py --file <phase-6.5 draft> --keyword "<primary keyword>" --compare-to <phase-6 draft>` adds a `preservation` block: what the later draft lost against the earlier one. It checks the primary keyword's count (within ±2, the humanizer's own tolerance), each keyword placement (title, first 100 words, H2s carrying the keyword, conclusion), and the count of question headers, numbered lists and tables, and names each loss in `preservation.lost`. Phase 6's SEO scorecard and meta tags, which follow the article in the same file, are cut before counting, so their tables and keyword mentions are not taken for article content. Bullet lists, definition sentences and the readability grade are reported, not judged: the definition count is a heuristic that also fires on stock openers a humanizer should rewrite, so the manifest's named definition snippets stay the humanizer's to keep. Exit codes are unchanged: 0 when measured, 1 when a file cannot be read.
+
+### A before/after check for the humanizer's instructions
+
+- `evals/humanizer/` runs only the Phase 6.5 humanizer on one fixed, deliberately machine-sounding draft, several times per version of its instructions, and scores each output the same way: nothing lost (`--compare-to` above), no figure the draft and brand facts do not hold, every source link kept, length within 20%, the brand's avoid-words gone, and ContentForge's own AI-tell scan below HIGH. `score_humanizer.py --compare` applies a rule fixed before any run: a changed version is kept only if it passes the critical checks at least as often and its AI-tell signals are no worse. Running it is paid and needs `--yes-spend` (2 USD cap per sample); scoring is free. `tests/test_humanizer_eval.py` plants a fault for each check and tests the runner with a stand-in session.
+
 ## [4.7.3] - 2026-12-02
 
 ### The two longest skills keep their load-when-needed material in reference files

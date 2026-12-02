@@ -122,3 +122,6 @@ Issues_*/
 
 # claude plugin eval output
 evals/results/
+
+# humanizer before/after runs (each keeps its own copies and scores)
+evals/humanizer/results/

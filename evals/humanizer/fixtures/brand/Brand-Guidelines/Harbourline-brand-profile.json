@@ -1,0 +1,14 @@
+{
+  "brand_name": "Harbourline",
+  "brand_slug": "harbourline-qa",
+  "_about": "A fictional brand for the humanizer before/after eval. Harbourline is invoicing and bookkeeping software for small agencies.",
+  "industry": "saas",
+  "personality": "conversational",
+  "voice_characteristics": ["plain", "practical", "warm without being chummy", "specific"],
+  "words_to_avoid": ["leverage", "unlock", "delve", "seamless", "game-changer"],
+  "writing_sample": "Most agencies don't have a cash problem, they have a chasing problem. The work is done, the invoice is out, and then nobody wants to be the person who asks. So it slides a week. Then two. We built Harbourline's reminders so the asking happens on time, in a tone you'd use yourself.",
+  "brand_facts": [
+    "Harbourline schedules up to three reminders per invoice.",
+    "Harbourline's 2026 payment-times study covered 1,240 small agencies."
+  ]
+}
