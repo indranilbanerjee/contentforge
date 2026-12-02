@@ -157,6 +157,15 @@ class TestRunner(unittest.TestCase):
             self.assertTrue(Path(cmd[cmd.index(flag) + 1]).is_absolute(), flag)
         self.assertEqual(Path(cmd[cmd.index("--settings") + 1]).parent.parent.parent, (self.tmp / "rel-results").resolve())
 
+    def test_the_session_uses_the_copy_under_test(self):
+        # found in the first real before/after: sessions went looking for scripts in the
+        # installed plugin, whose text-metrics.py lacks the trimmed arm's --compare-to
+        copy = self.tmp / "trimmed-copy"
+        with mock.patch.dict(rh.os.environ, {"CLAUDE_PLUGIN_ROOT": str(self.tmp / "installed")}):
+            code, _ = self.main(["--yes-spend", "--samples", "1", "--results", str(self.tmp / "r"), "--plugin-root", str(copy)])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.calls[0]["CLAUDE_PLUGIN_ROOT"], str(copy.resolve()))
+
     def test_a_signed_out_claude_stops_before_scoring(self):
         calls = []
 

@@ -89,9 +89,12 @@ def denials_of(out):
     return found
 
 
-def session_env():
+def session_env(plugin_root=None):
     env = {k: v for k, v in os.environ.items() if k in KEEP_KEYS or not KEY_LIKE.search(k)}
     env["PYTHONIOENCODING"] = "utf-8"
+    # "${CLAUDE_PLUGIN_ROOT}/scripts/..." must reach the copy under test, not the installed plugin
+    if plugin_root is not None:
+        env["CLAUDE_PLUGIN_ROOT"] = str(plugin_root)
     return env
 
 
@@ -145,7 +148,7 @@ def run_sample(arm_dir, k, plugin_root, cap, model, timeout):
             cmd += ["--model", model]
         cmd += ["--add-dir", str(root)]
         meta["started_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-        proc = subprocess.run(cmd, cwd=cwd, env=session_env(), capture_output=True, text=True, encoding="utf-8",
+        proc = subprocess.run(cmd, cwd=cwd, env=session_env(plugin_root), capture_output=True, text=True, encoding="utf-8",
                               errors="replace", stdin=subprocess.DEVNULL, timeout=timeout)
         meta["exit_code"] = proc.returncode
         try:
