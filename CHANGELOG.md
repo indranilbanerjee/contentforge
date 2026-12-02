@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `evals/humanizer/` runs only the Phase 6.5 humanizer on one fixed, deliberately machine-sounding draft, several times per version of its instructions, and scores each output the same way: nothing lost (`--compare-to` above), no figure the draft and brand facts do not hold, every source link kept, length within 20%, the brand's avoid-words gone, and ContentForge's own AI-tell scan below HIGH. `score_humanizer.py --compare` applies a rule fixed before any run: a changed version is kept only if it passes the critical checks at least as often and its AI-tell signals are no worse. Running it is paid and needs `--yes-spend` (2 USD cap per sample); scoring is free. `tests/test_humanizer_eval.py` plants a fault for each check and tests the runner with a stand-in session.
 
+### The humanizer's instructions push less hard (kept only if the before/after above shows no loss)
+
+- Step 6 now runs `text-metrics.py --compare-to` instead of asking the humanizer to recount keywords and structure by hand, and the orchestrator's Gate 6.5 reads the same `preservation.ok`. Shouting that newer models do not need is gone from the humanizer: "CRITICAL" on three step headings, "MUST BE PRESERVED", "HARD RULE", "MAY run ONE validation pass" and similar. The rules themselves are unchanged, including never inventing a number, date, source, quote or example.
+
 ## [4.7.3] - 2026-12-02
 
 ### The two longest skills keep their load-when-needed material in reference files
