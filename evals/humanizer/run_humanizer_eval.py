@@ -180,6 +180,8 @@ def main(argv=None):
     parser.add_argument("--model", help="model alias (default: Claude Code's default)")
     parser.add_argument("--timeout", type=int, default=2400, help="seconds per sample")
     args = parser.parse_args(argv)
+    # the session runs in its own work folder, so every path handed to it must be absolute
+    args.plugin_root = str(Path(args.plugin_root).resolve())
     if args.samples < 1 or not re.fullmatch(r"[\w-]+", args.arm):
         print("error: --samples must be at least 1 and --arm a plain label", file=sys.stderr)
         return 2
@@ -193,7 +195,7 @@ def main(argv=None):
             return 2
         return 0
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
-    results = Path(args.results) if args.results else HERE / "results" / stamp
+    results = (Path(args.results) if args.results else HERE / "results" / stamp).resolve()
     arm_dir = results / args.arm
     if arm_dir.exists() and any(arm_dir.iterdir()):
         print(f"error: {arm_dir} is not empty", file=sys.stderr)

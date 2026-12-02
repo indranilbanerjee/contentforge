@@ -142,6 +142,21 @@ class TestRunner(unittest.TestCase):
             self.assertFalse(cwd.exists(), "the session's working folder was not removed")
             self.assertEqual(Path(cmd[cmd.index("--add-dir") + 1]), self.root, "the brand folder was not granted")
 
+    def test_relative_paths_reach_the_session_as_absolute_ones(self):
+        # found in the first real run: the session runs in its own folder, so a relative
+        # --results sent Claude Code looking for its settings file in the wrong place
+        here = Path.cwd()
+        rh.os.chdir(self.tmp)
+        try:
+            code, _ = self.main(["--yes-spend", "--samples", "1", "--results", "rel-results", "--plugin-root", "rel-plugin"])
+        finally:
+            rh.os.chdir(here)
+        self.assertEqual(code, 0)
+        cmd, _ = self.seen[0]
+        for flag in ("--settings", "--mcp-config", "--plugin-dir", "--add-dir"):
+            self.assertTrue(Path(cmd[cmd.index(flag) + 1]).is_absolute(), flag)
+        self.assertEqual(Path(cmd[cmd.index("--settings") + 1]).parent.parent.parent, (self.tmp / "rel-results").resolve())
+
     def test_a_signed_out_claude_stops_before_scoring(self):
         calls = []
 
