@@ -479,6 +479,37 @@ def audit_run(run_dir: pathlib.Path, strict: bool = False) -> dict:
         else:
             a.na("B body", "visual anchors", "no visual manifest")
 
+    # ------------------------------------------- B. humanizer companion files
+    # Phase 6.5 owes two files beside the body: the editor's review sheet and the
+    # per-pattern counts telemetry aggregates. The 2026-12-02 humanizer eval saw a
+    # sample skip both while saving the body and report, and nothing noticed. A
+    # finalized run is history: re-auditing one without them reports N/A, never a
+    # new failure; an unfinished run must have them before it can be called complete.
+    if "6.5" in completed:
+        finished = str(manifest.get("status") or "").startswith(("completed", "blocked"))
+        sheet = run_dir / "phase-6.5-review-sheet.html"
+        hits_path = run_dir / "phase-6.5-pattern-hits.json"
+        hits = _json(hits_path) if hits_path.is_file() else None
+        hits_ok = isinstance(hits, dict) and all(
+            isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in hits.values())
+        sheet_fix = ("run scripts/build_review_sheet.py --draft phase-6.5-humanized.md --out "
+                     "phase-6.5-review-sheet.html in the run folder: a script, no model needed")
+        hits_fix = ("phase-6.5-pattern-hits.json does not parse as {pattern id: count}" if hits_path.is_file() else
+                    "write phase-6.5-pattern-hits.json from the humanization report's tells ({} when none fired)")
+        # Each check is named literally so the quality contract's guard (tests/test_quality_contract.py) reads it.
+        if sheet.is_file():
+            a.check("B humanizer", "the review sheet exists", True)
+        elif finished:
+            a.na("B humanizer", "the review sheet exists", f"finalized without it; {sheet_fix}")
+        else:
+            a.check("B humanizer", "the review sheet exists", False, sheet_fix)
+        if hits_ok:
+            a.check("B humanizer", "the pattern-hits file is a flat {pattern id: count} object", True)
+        elif finished:
+            a.na("B humanizer", "the pattern-hits file is a flat {pattern id: count} object", f"finalized without it; {hits_fix}")
+        else:
+            a.check("B humanizer", "the pattern-hits file is a flat {pattern id: count} object", False, hits_fix)
+
     # -------------------------------------------------------- C. authorship
     src = run_dir / "source-draft.md"
     if src.is_file() and body is not None:

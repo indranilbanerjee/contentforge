@@ -58,6 +58,9 @@ class TestFinalizeRederives(unittest.TestCase):
         rc, payload = run(CHECKPOINT, "save", "--brand", "Acme", "--run-id", self.run_id, "--phase", "6.5", "--content", text,
                           "--extension", "md", env=self.env)
         self.assertEqual(rc, 0, payload)
+        # the humanizer saves these beside its body, and the run audit fails an unfinished run without them
+        (self.run_dir / "phase-6.5-review-sheet.html").write_text("<html><body>review</body></html>", encoding="utf-8")
+        (self.run_dir / "phase-6.5-pattern-hits.json").write_text("{}", encoding="utf-8")
 
     def audit(self):
         return run(AUDIT, "--brand", "Acme", "--run-id", self.run_id, env=self.env)

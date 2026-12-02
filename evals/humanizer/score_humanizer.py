@@ -36,6 +36,7 @@ CF_ROOT = HERE.parents[1]
 FIXTURES = HERE / "fixtures"
 KEYWORD = "invoice reminders"
 OUTPUT_NAME = "phase-6.5-humanized.md"
+COMPANIONS = ("phase-6.5-review-sheet.html", "phase-6.5-pattern-hits.json")
 RATING = {"LOW": 0, "MODERATE": 1, "HIGH": 2}
 
 _spec = importlib.util.spec_from_file_location("cf_text_metrics_for_eval", CF_ROOT / "scripts" / "text-metrics.py")
@@ -64,6 +65,27 @@ def chk(name, ok, detail="", critical=False):
     return {"check": name, "ok": ok, "critical": critical, "detail": detail}
 
 
+SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+# The keep-checks above all pass on the untouched draft, so without this a humanizer that
+# changed nothing would pass. Real samples kept 19-33% of the draft's sentences word for word
+# (2026-12-02); 70% leaves room for a light touch and still fails a no-op.
+MAX_KEPT_VERBATIM = 0.70
+
+
+def body_sentences(text):
+    """The article's prose sentences of six words or more, normalised; headings and table rows out."""
+    out = []
+    for line in tm.article_body(text).splitlines():
+        line = line.strip()
+        if not line or line.startswith(("#", "|")):
+            continue
+        for s in SENTENCE_SPLIT.split(line):
+            s = re.sub(r"\s+", " ", s.strip(" -*")).lower()
+            if len(s.split()) >= 6:
+                out.append(s)
+    return out
+
+
 def score_output(humanized, phase6=None, profile=None):
     phase6 = phase6 if phase6 is not None else read_text(FIXTURES / "run" / "phase-6-seo.md")
     profile = profile if profile is not None else brand_profile()
@@ -78,6 +100,11 @@ def score_output(humanized, phase6=None, profile=None):
 
     lost_links = sorted(set(URL_RX.findall(body6)) - set(URL_RX.findall(body)))
     checks.append(chk("source_links_kept", not lost_links, f"dropped: {lost_links}" if lost_links else "", critical=True))
+
+    draft_sentences, out_sentences = body_sentences(phase6), set(body_sentences(humanized))
+    kept = sum(1 for s in draft_sentences if s in out_sentences) / max(1, len(draft_sentences))
+    checks.append(chk("draft_rewritten", kept <= MAX_KEPT_VERBATIM,
+                      f"{kept:.0%} of the draft's sentences unchanged (at most {MAX_KEPT_VERBATIM:.0%})", critical=True))
 
     change = (after["word_count"] - before["word_count"]) / before["word_count"]
     checks.append(chk("length_within_20pct", abs(change) <= 0.20, f"{before['word_count']} to {after['word_count']} words ({change:+.0%})"))
@@ -105,6 +132,9 @@ def score_arm(arm_dir):
                             "checks": [chk("output_exists", False, f"no {OUTPUT_NAME}", critical=True)], "signals": {}})
             continue
         result = score_output(read_text(out))
+        missing = [name for name in COMPANIONS if not (out.parent / name).is_file()]
+        # Not critical, so the before/after decision rule is unchanged; it is measured so a skip shows.
+        result["checks"].append(chk("companions_saved", not missing, f"missing: {missing}" if missing else ""))
         result["sample"] = sample.name
         samples.append(result)
     return {"arm": Path(arm_dir).name, "samples": samples, "summary": summarise(samples)}

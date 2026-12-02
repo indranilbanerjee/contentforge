@@ -120,6 +120,8 @@ class Fixture(unittest.TestCase):
         for _, (fname, text) in phases.items():
             self.w(fname, text)
         self.w("phase-6.5-report.md", REPORT)
+        self.w("phase-6.5-review-sheet.html", "<html><body>review</body></html>")
+        self.wj("phase-6.5-pattern-hits.json", {})
         rv = dict(REVIEW)
         rv.update(review or {})
         self.wj("phase-7-review.json", rv)

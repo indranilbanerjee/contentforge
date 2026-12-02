@@ -167,6 +167,8 @@ Each row names the config key it was read from. The test resolves every key and 
 | B body | body word count inside the gate | The body is outside ±10% of the target word count in the run's metadata. |
 | B body | every generated inline asset has a body anchor | A valid chart exists but there is nowhere in the body to embed it. |
 | B body | no manifest path points at a missing file | The visual manifest names a file that is not on disk. |
+| B humanizer | the review sheet exists | Phase 6.5 is complete but `phase-6.5-review-sheet.html` is not in the run, and the run is not finalized (a finalized run without it reads `N/A`). `build_review_sheet.py` rebuilds it from the saved body. |
+| B humanizer | the pattern-hits file is a flat {pattern id: count} object | Phase 6.5 is complete but its pattern-hits JSON is missing or is not a flat object of non-negative counts, and the run is not finalized (a finalized run without it reads `N/A`). |
 | C authorship | zero author sentences rewritten | An author draft exists and one of its sentences was paraphrased. |
 | C authorship | zero author sentences dropped | An author draft exists and one of its sentences is gone. |
 | C authorship | stored authorship record matches a fresh measurement | The stored record describes a body that has since changed. |

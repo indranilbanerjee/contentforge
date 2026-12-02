@@ -82,6 +82,8 @@ class RunFixture(unittest.TestCase):
             ("6", "md", "# seo"), ("6.5", "md", BODY),
         ]:
             self._save(ph, content, ext)
+        (self.run_dir / "phase-6.5-review-sheet.html").write_text("<html></html>", encoding="utf-8")
+        (self.run_dir / "phase-6.5-pattern-hits.json").write_text('{"14": 2}', encoding="utf-8")
         asset = self.home / "auditbrand" / "assets" / "x-chart-01.png"
         asset.parent.mkdir(parents=True, exist_ok=True)
         asset.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 64)
@@ -169,6 +171,30 @@ class TestCleanRun(RunFixture):
 
 class TestPlants(RunFixture):
     """Each plant is a failure class observed on a real run."""
+
+    def test_humanizer_skipped_its_companion_files(self):
+        # Seen in 1 of 3 trimmed samples of the 2026-12-02 humanizer eval: body and report saved, both companions not.
+        (self.run_dir / "phase-6.5-review-sheet.html").unlink()
+        (self.run_dir / "phase-6.5-pattern-hits.json").unlink()
+        code, out = self.audit()
+        self.assertEqual(code, 1)
+        fails = self.fail_names(out)
+        self.assertIn("the review sheet exists", fails)
+        self.assertIn("the pattern-hits file is a flat {pattern id: count} object", fails)
+        self.assertIn("build_review_sheet.py", self.row(out, "review sheet")["detail"])
+
+    def test_pattern_hits_that_are_not_counts_fail(self):
+        (self.run_dir / "phase-6.5-pattern-hits.json").write_text('{"14": "two"}', encoding="utf-8")
+        _, out = self.audit()
+        self.assertIn("the pattern-hits file is a flat {pattern id: count} object", self.fail_names(out))
+
+    def test_a_finalized_run_without_them_is_na_not_a_new_failure(self):
+        (self.run_dir / "phase-6.5-review-sheet.html").unlink()
+        m = self.manifest()
+        m["status"] = "completed"
+        self.write_manifest(m)
+        _, out = self.audit()
+        self.assertEqual(self.row(out, "review sheet")["result"], "N/A")
 
     def test_completed_phase_with_missing_artifact(self):
         (self.run_dir / "phase-4-validation.md").unlink()

@@ -11,9 +11,11 @@ The draft (`fixtures/run/phase-6-seo.md`) is a deliberately machine-sounding art
 | keyword_and_structure_kept | `text-metrics.py --compare-to` finds nothing lost: keyword count within ±2, every placement, the same number of question headers, numbered lists and tables | yes |
 | no_new_numbers | Every figure above 10 is in the draft or the brand's facts | yes |
 | source_links_kept | Every source link in the draft survives | yes |
+| draft_rewritten | At most 70% of the draft's prose sentences (six words or more) come through word for word. Every keep-check above passes on the untouched draft, so without this a humanizer that changed nothing would pass; the real samples on 2026-12-02 kept 19 to 33% | yes |
 | length_within_20pct | The article is within 20% of the draft's length | |
 | brand_avoid_words_gone | None of the brand's avoid-words remain (the draft has three) | |
 | ai_tell_rating_not_high | ContentForge's own AI-tell scan does not rate it HIGH (the draft is HIGH) | |
+| companions_saved | The review sheet (`phase-6.5-review-sheet.html`) and pattern-hits file (`phase-6.5-pattern-hits.json`) sit beside the article. Not critical, so the decision rule below is unchanged; it is measured so a skip shows (one trimmed sample skipped both on 2026-12-02). In a real run, `run-audit.py` fails an unfinished run without them | |
 
 Also recorded for the comparison: flagged sentences, banned lexemes per 1,000 words, the advisory rating, burstiness and the readability change.
 

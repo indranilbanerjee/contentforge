@@ -43,9 +43,19 @@ class TestScorer(unittest.TestCase):
         self.assertEqual(failed(REFERENCE), set())
 
     def test_untouched_draft_keeps_everything_but_is_not_humanized(self):
+        # it used to pass the critical checks: every one of them asks what was KEPT, and the
+        # untouched draft keeps everything (found 2026-12-02 by scoring the draft as an output)
         result = sh.score_output(DRAFT)
-        self.assertTrue(result["passes"])
-        self.assertEqual(failed(DRAFT), {"brand_avoid_words_gone", "ai_tell_rating_not_high"})
+        self.assertFalse(result["passes"])
+        self.assertEqual(result["critical_failed"], ["draft_rewritten"])
+        self.assertEqual(failed(DRAFT), {"draft_rewritten", "brand_avoid_words_gone", "ai_tell_rating_not_high"})
+
+    def test_a_light_touch_that_keeps_most_sentences_is_not_a_rewrite(self):
+        # only the brand's avoid-words swapped out: nearly every sentence is still the draft's
+        text = DRAFT
+        for word, plain in (("leverage", "use"), ("unlock", "get"), ("delve", "look")):
+            text = text.replace(word, plain).replace(word.capitalize(), plain.capitalize())
+        self.assertIn("draft_rewritten", failed(text))
 
     def test_table_turned_into_prose(self):
         table = ("| Stage | Tone | What to include |\n|---|---|---|\n| Before due | Friendly | Invoice number, amount, due date |\n"
