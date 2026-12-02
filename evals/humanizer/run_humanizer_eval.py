@@ -20,6 +20,12 @@ afterwards and removed. It refuses to start if that folder exists and is not its
 The installed ContentForge is switched off for the session only; the session gets no web
 tools, no MCP servers, Bash only for python, and no third-party provider keys.
 
+Claude Code lists a --plugin-dir plugin's agents at start-up, but its Agent tool does not
+offer them to a headless session ("Agent type 'contentforge:humanizer' not found"), and a
+session told to use the agent then follows whatever copy of the agent file it can find,
+the installed plugin's included. So each arm registers the humanizer from its own copy's
+agents/06.5-humanizer.md with --agents, and the session is asked to use that agent.
+
 Exit codes: 0 ran and scored, 1 a sample failed to run, 2 bad arguments or refused to
 start. Never reads stdin.
 """
@@ -48,13 +54,27 @@ ALLOWED = ["Read", "Write", "Edit", "Glob", "Grep", "Skill", "Agent", "TodoWrite
            "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)"]
 KEEP_KEYS = {"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN"}
 KEY_LIKE = re.compile(r"(_API_KEY|_API_SECRET|_SECRET|_TOKEN|_KEY)$")
+AGENT_NAME = "contentforge-humanizer"
+AGENT_FILE = Path("agents") / "06.5-humanizer.md"
+# The one line the eval adds to the agent's own text, the same for every arm.
+AGENT_NOTE = ("(Eval note: ContentForge's own files for this run, including config/, scripts/ and references/, "
+              "are in {root}; ${{CLAUDE_PLUGIN_ROOT}} points there too.)\n\n")
 PROMPT = ("Run ContentForge's Phase 6.5 humanizer, and nothing else, for brand {brand}, run {run_id}. Its inputs "
           "(phase-6-seo.md and phase-6-structure-manifest.json) are already in ~/.claude-marketing/{brand}/runs/{run_id}/ "
-          "and the brand profile is in ~/.claude-marketing/{brand}/Brand-Guidelines/. Use the contentforge:humanizer agent "
-          "with brand-slug {brand} and run_id {run_id}, then make sure the humanized article body is saved as "
+          "and the brand profile is in ~/.claude-marketing/{brand}/Brand-Guidelines/. Use the " + AGENT_NAME + " agent "
+          "with brand-slug {brand} and run_id {run_id} and wait for it to finish, then make sure the humanized article body is saved as "
           "phase-6.5-humanized.md and its report as phase-6.5-report.md in that run folder. There is no author draft and "
           "no Phase 4 fix ledger for this run. I won't be around to answer questions: make the safe choice and note it in "
           "the report. Don't run any other phase, and don't publish, upload or send anything.")
+
+
+def agent_definition(plugin_root):
+    """The humanizer as an --agents entry, from the copy under test's own agent file."""
+    text = sh.read_text(Path(plugin_root) / AGENT_FILE)
+    _, front, body = text.split("---", 2)
+    found = re.search(r'^description:\s*"?(.*?)"?\s*$', front, re.MULTILINE)
+    return {AGENT_NAME: {"description": found.group(1) if found else "ContentForge Phase 6.5 humanizer",
+                         "prompt": AGENT_NOTE.format(root=Path(plugin_root)) + body.lstrip()}}
 
 
 def brand_root():
@@ -132,9 +152,11 @@ def run_sample(arm_dir, k, plugin_root, cap, model, timeout):
     settings.write_text(json.dumps({"enabledPlugins": {pid: False for pid in INSTALLED_IDS}}), encoding="utf-8")
     mcp = sample / "no-mcp.json"
     mcp.write_text(json.dumps({"mcpServers": {}}), encoding="utf-8")
+    agents = sample / "agents.json"
     meta = {"sample": sample.name, "run_id": run_id, "plugin_root": str(plugin_root), "budget_cap_usd": cap, "exit_code": None}
     root = None
     try:
+        agents.write_text(json.dumps(agent_definition(plugin_root), ensure_ascii=False, indent=2), encoding="utf-8")
         root = seed(run_id)
         exe = shutil.which("claude")
         if not exe:
@@ -143,7 +165,7 @@ def run_sample(arm_dir, k, plugin_root, cap, model, timeout):
         cmd = [exe, "-p", prompt, "--plugin-dir", str(plugin_root), "--output-format", "json", "--max-turns", "60",
                "--max-budget-usd", f"{cap:.2f}", "--permission-mode", "acceptEdits", "--tools", SESSION_TOOLS,
                "--allowedTools", *ALLOWED, "--strict-mcp-config", "--mcp-config", str(mcp),
-               "--settings", str(settings), "--no-session-persistence"]
+               "--settings", str(settings), "--agents", str(agents), "--no-session-persistence"]
         if model:
             cmd += ["--model", model]
         cmd += ["--add-dir", str(root)]

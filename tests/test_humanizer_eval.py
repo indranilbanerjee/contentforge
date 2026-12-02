@@ -111,6 +111,14 @@ class TestRunner(unittest.TestCase):
         (self.root / "runs" / run_id / "phase-6.5-humanized.md").write_text(REFERENCE, encoding="utf-8")
         return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps({"subtype": "success", "num_turns": 4, "total_cost_usd": 0.0}), stderr="")
 
+    def copy_of_plugin(self, name, marker):
+        """A stand-in ContentForge copy with only the humanizer's agent file."""
+        copy = self.tmp / name
+        (copy / "agents").mkdir(parents=True)
+        (copy / "agents" / "06.5-humanizer.md").write_text(
+            f'---\nname: humanizer\ndescription: "Adds voice."\nmaxTurns: 30\n---\n\n# Humanizer\n\n{marker}\n', encoding="utf-8")
+        return copy
+
     def main(self, args):
         self.calls, self.seen = [], []
         with mock.patch.object(rh.subprocess, "run", self.fake), contextlib.redirect_stdout(io.StringIO()) as out, \
@@ -148,23 +156,39 @@ class TestRunner(unittest.TestCase):
         here = Path.cwd()
         rh.os.chdir(self.tmp)
         try:
+            self.copy_of_plugin("rel-plugin", "relative copy")
             code, _ = self.main(["--yes-spend", "--samples", "1", "--results", "rel-results", "--plugin-root", "rel-plugin"])
         finally:
             rh.os.chdir(here)
         self.assertEqual(code, 0)
         cmd, _ = self.seen[0]
-        for flag in ("--settings", "--mcp-config", "--plugin-dir", "--add-dir"):
+        for flag in ("--settings", "--mcp-config", "--plugin-dir", "--add-dir", "--agents"):
             self.assertTrue(Path(cmd[cmd.index(flag) + 1]).is_absolute(), flag)
         self.assertEqual(Path(cmd[cmd.index("--settings") + 1]).parent.parent.parent, (self.tmp / "rel-results").resolve())
 
     def test_the_session_uses_the_copy_under_test(self):
         # found in the first real before/after: sessions went looking for scripts in the
         # installed plugin, whose text-metrics.py lacks the trimmed arm's --compare-to
-        copy = self.tmp / "trimmed-copy"
+        copy = self.copy_of_plugin("trimmed-copy", "TRIMMED INSTRUCTIONS")
         with mock.patch.dict(rh.os.environ, {"CLAUDE_PLUGIN_ROOT": str(self.tmp / "installed")}):
             code, _ = self.main(["--yes-spend", "--samples", "1", "--results", str(self.tmp / "r"), "--plugin-root", str(copy)])
         self.assertEqual(code, 0)
         self.assertEqual(self.calls[0]["CLAUDE_PLUGIN_ROOT"], str(copy.resolve()))
+
+    def test_the_humanizer_agent_comes_from_the_copy_under_test(self):
+        # found in the first real before/after: Claude Code does not offer a --plugin-dir plugin's
+        # agents to a headless session, so each one followed the installed copy's agent file
+        copy = self.copy_of_plugin("trimmed-copy", "TRIMMED INSTRUCTIONS")
+        code, _ = self.main(["--yes-spend", "--samples", "1", "--results", str(self.tmp / "r"), "--plugin-root", str(copy)])
+        self.assertEqual(code, 0)
+        cmd, _ = self.seen[0]
+        agents = json.loads(Path(cmd[cmd.index("--agents") + 1]).read_text(encoding="utf-8"))
+        prompt = agents[rh.AGENT_NAME]["prompt"]
+        self.assertIn("TRIMMED INSTRUCTIONS", prompt)
+        self.assertIn(str(copy.resolve()), prompt.splitlines()[0])
+        self.assertNotIn("maxTurns", prompt, "the agent file's front matter leaked into its instructions")
+        self.assertEqual(agents[rh.AGENT_NAME]["description"], "Adds voice.")
+        self.assertIn(f"Use the {rh.AGENT_NAME} agent", cmd[cmd.index("-p") + 1])
 
     def test_a_signed_out_claude_stops_before_scoring(self):
         calls = []
