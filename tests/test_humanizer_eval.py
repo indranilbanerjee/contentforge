@@ -106,12 +106,13 @@ class TestRunner(unittest.TestCase):
 
     def fake(self, cmd, cwd=None, env=None, **kw):
         self.calls.append(env)
+        self.seen.append((cmd, Path(cwd)))
         run_id = cmd[cmd.index("-p") + 1].split(" run ", 1)[1].split(".", 1)[0]
         (self.root / "runs" / run_id / "phase-6.5-humanized.md").write_text(REFERENCE, encoding="utf-8")
         return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps({"subtype": "success", "num_turns": 4, "total_cost_usd": 0.0}), stderr="")
 
     def main(self, args):
-        self.calls = []
+        self.calls, self.seen = [], []
         with mock.patch.object(rh.subprocess, "run", self.fake), contextlib.redirect_stdout(io.StringIO()) as out, \
                 contextlib.redirect_stderr(io.StringIO()):
             code = rh.main(args)
@@ -134,6 +135,12 @@ class TestRunner(unittest.TestCase):
         report = json.loads((results / "trimmed" / "score.json").read_text(encoding="utf-8"))
         self.assertEqual(report["summary"]["passed_critical"], 2)
         self.assertTrue((results / "trimmed" / "sample-01" / "brand" / "runs" / "eval-humanizer-01" / "phase-6-seo.md").is_file())
+        for cmd, cwd in self.seen:
+            cwd = cwd.resolve()
+            for outside in (results.resolve(), rh.CF_ROOT.resolve()):
+                self.assertNotIn(outside, [cwd, *cwd.parents], "Claude Code refuses new files inside the plugin's own folder")
+            self.assertFalse(cwd.exists(), "the session's working folder was not removed")
+            self.assertEqual(Path(cmd[cmd.index("--add-dir") + 1]), self.root, "the brand folder was not granted")
 
     def test_a_signed_out_claude_stops_before_scoring(self):
         calls = []

@@ -32,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -72,6 +73,22 @@ def sign_in_failed(out):
     return bool(out.get("is_error")) and not out.get("total_cost_usd") and any(s in reply for s in SIGN_IN_FAILURES)
 
 
+def work_folder(label):
+    """A folder for the session to work in, outside the plugin under test: Claude Code
+    refuses new files inside a --plugin-dir plugin's own folder as "sensitive", and a
+    headless session cannot ask for approval. Its contents are copied into the results."""
+    return Path(tempfile.mkdtemp(prefix=f"{label}-"))
+
+
+def denials_of(out):
+    """The tool calls the session was refused, so a blocked save shows in run.json."""
+    found = []
+    for d in out.get("permission_denials") or []:
+        args = d.get("tool_input") or {}
+        found.append({"tool": d.get("tool_name"), "target": args.get("file_path") or args.get("command")})
+    return found
+
+
 def session_env():
     env = {k: v for k, v in os.environ.items() if k in KEEP_KEYS or not KEY_LIKE.search(k)}
     env["PYTHONIOENCODING"] = "utf-8"
@@ -104,8 +121,10 @@ def collect_and_clean(root, dest):
 def run_sample(arm_dir, k, plugin_root, cap, model, timeout):
     run_id = f"eval-humanizer-{k:02d}"
     sample = arm_dir / f"sample-{k:02d}"
-    cwd = sample / "cwd"
-    cwd.mkdir(parents=True, exist_ok=True)
+    sample.mkdir(parents=True, exist_ok=True)
+    work = work_folder(f"cf-humanizer-eval-{k:02d}")
+    cwd = work / "cwd"
+    cwd.mkdir()
     settings = sample / "session-settings.json"
     settings.write_text(json.dumps({"enabledPlugins": {pid: False for pid in INSTALLED_IDS}}), encoding="utf-8")
     mcp = sample / "no-mcp.json"
@@ -124,6 +143,7 @@ def run_sample(arm_dir, k, plugin_root, cap, model, timeout):
                "--settings", str(settings), "--no-session-persistence"]
         if model:
             cmd += ["--model", model]
+        cmd += ["--add-dir", str(root)]
         meta["started_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         proc = subprocess.run(cmd, cwd=cwd, env=session_env(), capture_output=True, text=True, encoding="utf-8",
                               errors="replace", stdin=subprocess.DEVNULL, timeout=timeout)
@@ -135,10 +155,15 @@ def run_sample(arm_dir, k, plugin_root, cap, model, timeout):
             meta["stdout_tail"] = proc.stdout[-2000:]
         meta.update({k2: out.get(k2) for k2 in ("subtype", "num_turns", "total_cost_usd", "duration_ms")})
         meta["sign_in_failed"] = sign_in_failed(out)
+        meta["permission_denials"] = denials_of(out)
         meta["stderr_tail"] = proc.stderr[-2000:]
+        (sample / "final_message.md").write_text(out.get("result") or "", encoding="utf-8")
     finally:
         if root is not None:
             collect_and_clean(root, sample / "brand")
+        if cwd.is_dir():
+            shutil.copytree(cwd, sample / "cwd", dirs_exist_ok=True)
+        shutil.rmtree(work, ignore_errors=True)
         (sample / "run.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta
 
@@ -181,6 +206,9 @@ def main(argv=None):
         try:
             meta = run_sample(arm_dir, k, Path(args.plugin_root), args.cap_usd, args.model, args.timeout)
             print(f"  {meta.get('num_turns')} turns, {meta.get('total_cost_usd')} USD, exit {meta['exit_code']}", flush=True)
+            if meta.get("permission_denials"):
+                print(f"  refused {len(meta['permission_denials'])} tool call(s): "
+                      + "; ".join(str(d["target"]) for d in meta["permission_denials"][:3]), flush=True)
             failed |= meta["exit_code"] != 0
             if meta.get("sign_in_failed"):
                 print(SIGN_IN_HELP, file=sys.stderr)
