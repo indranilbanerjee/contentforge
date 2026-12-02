@@ -135,6 +135,26 @@ class TestRunner(unittest.TestCase):
         self.assertEqual(report["summary"]["passed_critical"], 2)
         self.assertTrue((results / "trimmed" / "sample-01" / "brand" / "runs" / "eval-humanizer-01" / "phase-6-seo.md").is_file())
 
+    def test_a_signed_out_claude_stops_before_scoring(self):
+        calls = []
+
+        def signed_out(cmd, cwd=None, env=None, **kw):
+            calls.append(cmd)
+            out = {"type": "result", "subtype": "success", "is_error": True, "num_turns": 1, "total_cost_usd": 0,
+                   "result": "Failed to authenticate: OAuth session expired and could not be refreshed"}
+            return subprocess.CompletedProcess(cmd, 1, stdout=json.dumps(out), stderr="")
+
+        results = self.tmp / "results"
+        err = io.StringIO()
+        with mock.patch.object(rh.subprocess, "run", signed_out), contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(err):
+            code = rh.main(["--yes-spend", "--samples", "3", "--results", str(results)])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(calls), 1, "the arm went on after the first sample failed to sign in")
+        self.assertFalse((results / "current" / "score.json").exists(), "an empty arm was scored")
+        self.assertIn("claude auth login", err.getvalue())
+        self.assertFalse(self.root.exists(), "the seeded brand folder was not removed")
+
     def test_refuses_a_brand_folder_it_did_not_make(self):
         self.root.mkdir(parents=True)
         (self.root / "theirs.txt").write_text("keep me", encoding="utf-8")

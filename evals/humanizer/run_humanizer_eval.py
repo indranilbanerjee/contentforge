@@ -60,6 +60,18 @@ def brand_root():
     return Path.home() / ".claude-marketing" / BRAND
 
 
+# A reply like these, with no cost, means the claude command could not sign in, so nothing was tested.
+SIGN_IN_FAILURES = ("failed to authenticate", "invalid api key", "please run /login", "not logged in")
+SIGN_IN_HELP = ("The claude command is not signed in, so nothing was tested or scored. "
+                "Run `claude auth login` in a terminal, then run this again.")
+
+
+def sign_in_failed(out):
+    """True when the session stopped at sign-in: an error reply naming it, and nothing spent."""
+    reply = str(out.get("result") or "").lower()
+    return bool(out.get("is_error")) and not out.get("total_cost_usd") and any(s in reply for s in SIGN_IN_FAILURES)
+
+
 def session_env():
     env = {k: v for k, v in os.environ.items() if k in KEEP_KEYS or not KEY_LIKE.search(k)}
     env["PYTHONIOENCODING"] = "utf-8"
@@ -122,6 +134,7 @@ def run_sample(arm_dir, k, plugin_root, cap, model, timeout):
             out = {}
             meta["stdout_tail"] = proc.stdout[-2000:]
         meta.update({k2: out.get(k2) for k2 in ("subtype", "num_turns", "total_cost_usd", "duration_ms")})
+        meta["sign_in_failed"] = sign_in_failed(out)
         meta["stderr_tail"] = proc.stderr[-2000:]
     finally:
         if root is not None:
@@ -169,6 +182,9 @@ def main(argv=None):
             meta = run_sample(arm_dir, k, Path(args.plugin_root), args.cap_usd, args.model, args.timeout)
             print(f"  {meta.get('num_turns')} turns, {meta.get('total_cost_usd')} USD, exit {meta['exit_code']}", flush=True)
             failed |= meta["exit_code"] != 0
+            if meta.get("sign_in_failed"):
+                print(SIGN_IN_HELP, file=sys.stderr)
+                return 1
         except (OSError, subprocess.TimeoutExpired, FileExistsError) as exc:
             print(f"  could not run: {exc}", file=sys.stderr)
             failed = True
