@@ -1,5 +1,12 @@
 # ContentForge Upgrade Guide
 
+## Upgrading 4.8.0 → 4.9.0
+
+**Nothing migrates. The license changes.**
+
+- ContentForge moves from MIT to AGPL-3.0. Commercial use is still allowed. If you share a changed version, or let other people use one over a network, you must offer them its source under the same license. Versions up to 4.8.0 stay available under MIT.
+- The model list is current as of 2026-12-22. No command changes.
+
 ## Upgrading 4.7.3 → 4.8.0
 
 **Nothing migrates. One check is new.**
