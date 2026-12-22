@@ -10,7 +10,7 @@
 
 ओपन-सोर्स एंटरप्राइज़ कंटेंट प्रोडक्शन सिस्टम — **22 स्किल्स · 13 विशेषज्ञ एजेंट · 10 क्वालिटी गेट · 43-पैटर्न AI-डिटेक्शन ह्यूमनाइज़र · एक रन ऑडिटर जो रन के स्वयं को पूर्ण घोषित करने से पहले हर गेट को दोबारा व्युत्पन्न करता है · 29 Python स्क्रिप्ट (stdlib; कुछ वैकल्पिक पैकेज वर्ज़न-पिन किए गए हैं और अपने-आप कभी इंस्टॉल नहीं होते)**। निर्माता: [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow)।
 
-**संस्करण 4.8.0** · [चेंजलॉग](CHANGELOG.md) · MIT लाइसेंस · [इस प्रोजेक्ट को स्पॉन्सर करें ❤](https://github.com/sponsors/indranilbanerjee)
+**संस्करण 4.8.0** · [चेंजलॉग](CHANGELOG.md) · AGPL-3.0 लाइसेंस · [इस प्रोजेक्ट को स्पॉन्सर करें ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ ContentForge को **[Indranil "Neel" Banerjee](https://indranil.in)** बन�
 
 अगर ContentForge आपकी टीम का समय बचाता है, तो [⭐ रिपो को स्टार करें](https://github.com/indranilbanerjee/contentforge/stargazers) और [प्रोजेक्ट को स्पॉन्सर करने ❤](https://github.com/sponsors/indranilbanerjee) पर विचार करें — इसी से रिलीज़ की रफ़्तार टिकाऊ बनी रहती है।
 
-**लाइसेंस:** MIT (अपवाद `config/humanization-patterns.json`: CC BY-SA 4.0, देखें [NOTICE.md](NOTICE.md)) · **सुरक्षा:** [निजी एडवाइज़री](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **समस्याएँ:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**लाइसेंस:** AGPL-3.0 (अपवाद `config/humanization-patterns.json`: CC BY-SA 4.0, देखें [NOTICE.md](NOTICE.md)) · **सुरक्षा:** [निजी एडवाइज़री](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **समस्याएँ:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)

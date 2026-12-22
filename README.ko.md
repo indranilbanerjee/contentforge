@@ -10,7 +10,7 @@
 
 오픈소스 엔터프라이즈 콘텐츠 프로덕션 시스템 — **22개 스킬 · 13개 전문 에이전트 · 10개 품질 게이트 · 43가지 패턴의 AI 탐지 휴머나이저 · 실행이 스스로 완료를 선언하기 전에 모든 게이트를 재검증하는 런 오디터 · 29개 Python 스크립트(표준 라이브러리 기반. 선택 패키지는 버전이 고정되어 있으며 자동으로 설치되지 않습니다)**. 제작자: [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-**버전 4.8.0** · [체인지로그](CHANGELOG.md) · MIT 라이선스 · [이 프로젝트 후원하기 ❤](https://github.com/sponsors/indranilbanerjee)
+**버전 4.8.0** · [체인지로그](CHANGELOG.md) · AGPL-3.0 라이선스 · [이 프로젝트 후원하기 ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ ContentForge는 **[Indranil "Neel" Banerjee](https://indranil.in)** 가 만들�
 
 ContentForge가 팀의 시간을 아껴 준다면 [⭐ 리포지토리에 스타](https://github.com/indranilbanerjee/contentforge/stargazers)를 눌러 주시고, [프로젝트 후원 ❤](https://github.com/sponsors/indranilbanerjee)도 고려해 주십시오 — 지속 가능한 릴리스 주기를 유지하는 데 힘이 됩니다.
 
-**라이선스:** MIT (`config/humanization-patterns.json`만 CC BY-SA 4.0, [NOTICE.md](NOTICE.md) 참조) · **보안:** [비공개 보안 권고](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **이슈:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**라이선스:** AGPL-3.0 (`config/humanization-patterns.json`만 CC BY-SA 4.0, [NOTICE.md](NOTICE.md) 참조) · **보안:** [비공개 보안 권고](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **이슈:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)

@@ -10,7 +10,7 @@
 
 نظام مفتوح المصدر لإنتاج المحتوى بمستوى المؤسسات — **22 مهارة · 13 وكيلاً متخصصاً · 10 بوابات جودة · مُؤنسِن لكشف أنماط الذكاء الاصطناعي يعمل بـ 43 نمطاً · مدقق تشغيل يعيد اشتقاق كل بوابة قبل أن يُسمح لأي تشغيل بإعلان اكتماله · 29 سكربت Python (المكتبة القياسية؛ الحزم الاختيارية القليلة مثبّتة الإصدار ولا تُثبَّت تلقائياً أبداً)**. من إنشاء [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-**الإصدار 4.8.0** · [سجل التغييرات](CHANGELOG.md) · رخصة MIT · [ادعم هذا المشروع ❤](https://github.com/sponsors/indranilbanerjee)
+**الإصدار 4.8.0** · [سجل التغييرات](CHANGELOG.md) · رخصة AGPL-3.0 · [ادعم هذا المشروع ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ grok plugin install indranilbanerjee/contentforge
 
 إذا كان ContentForge يوفّر وقت فريقك، فامنح [⭐ نجمة للمستودع](https://github.com/indranilbanerjee/contentforge/stargazers) وفكّر في [رعاية المشروع ❤](https://github.com/sponsors/indranilbanerjee) — فهذا ما يُبقي وتيرة الإصدارات مستدامة.
 
-**الرخصة:** MIT (باستثناء `config/humanization-patterns.json`: CC BY-SA 4.0، انظر [NOTICE.md](NOTICE.md)) · **الأمان:** [تنبيهات أمنية خاصة](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **المشكلات:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**الرخصة:** AGPL-3.0 (باستثناء `config/humanization-patterns.json`: CC BY-SA 4.0، انظر [NOTICE.md](NOTICE.md)) · **الأمان:** [تنبيهات أمنية خاصة](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **المشكلات:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)

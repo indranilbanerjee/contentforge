@@ -60,4 +60,4 @@ When running in Anthropic Cowork AND a Google Drive MCP is connected (Settings â
 
 ## Identity / authority
 
-Built and maintained by Indranil Banerjee (https://indranil.in). MIT-licensed. No telemetry. Part of the Neelverse Marketing Suite.
+Built and maintained by Indranil Banerjee (https://indranil.in). Licensed under the AGPL-3.0. No telemetry. Part of the Neelverse Marketing Suite.

@@ -9,9 +9,9 @@ Run `/contentforge:create-content` against each topic. The 10-phase pipeline pro
 Open-source enterprise content production system — **22 skills · 13 specialist agents · 10 quality gates · 43-pattern AI-detection humanizer · a run auditor that re-derives every gate before a run may call itself finished · 30 Python scripts (stdlib; the few optional packages are pinned and never auto-installed)**. Built for marketing teams producing high volumes of long-form content that needs brand voice consistency, citation integrity, and an internal-link strategy that turns content into a funnel. Installs on **Claude Code** (CLI + IDE), **Anthropic Cowork**, **OpenAI Codex**, **Cursor 2.5+**, **GitHub Copilot CLI**, **Google Antigravity 2.0**, **Hermes Agent**, **OpenClaw**, and **Grok** (xAI Build CLI) + 35+ Agent Skills platforms — with hero skills uploadable to **claude.ai (web)** as `.skill` release assets. Created by [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
 [![Version](https://img.shields.io/badge/version-4.8.0-blue.svg)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-green.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/indranilbanerjee/contentforge?style=flat&logo=github&color=yellow)](https://github.com/indranilbanerjee/contentforge/stargazers)
-[![Tests](https://img.shields.io/badge/tests-1096%2F1096%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-1099%2F1099%20passing-brightgreen.svg)](tests/)
 [![Platforms](https://img.shields.io/badge/platforms-9%20native%20%2B%2035%20Agent%20Skills-success.svg)](#supported-surfaces-v480)
 [![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Article%2050%20ready-darkred.svg)](docs/c2pa-production-cert.md)
 
@@ -68,7 +68,7 @@ Install, then ask in plain words. Each of these kinds of request reached the rig
 
 ### What it costs
 
-- **The plugin is free** (MIT-licensed).
+- **The plugin is free** (AGPL-3.0).
 - **Model usage (tokens).** On a subscription (Claude Pro, Max, Team or Enterprise in Claude Code or Cowork; a ChatGPT plan in Codex; a Cursor or Copilot plan; the same goes for other hosts' plans) the tokens count against your plan's usage limits instead of being billed per token; check your plan for any optional extra-usage billing. Only pay-as-you-go API-key users pay per token. Context (the skill listing, the pipeline's prompts) uses context window and usage allowance for everyone, and money only for API users.
 - **Services you connect with your own keys** (Google Drive and Sheets, Airtable, an image tool) are billed by those providers, whatever plan you are on. ContentForge charges for none of it.
 
@@ -705,7 +705,7 @@ A single prompt produces a draft in seconds, with nothing checking its claims ag
 Yes. Three tracking backends: Google Sheets + Drive, Airtable, or local filesystem. Local works zero-config. Switch any time with `/contentforge:cf-switch-backend`.
 
 **Q: How much does it cost to run?**
-The plugin is free (MIT-licensed). The cost is model usage, and it depends on how you run it: on a subscription it counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token. A longer piece, or more quality-gate loops, uses more. Services you connect with your own keys (Google Drive and Sheets, Airtable) are billed by those providers. See [What it costs](#what-it-costs).
+The plugin is free (AGPL-3.0). The cost is model usage, and it depends on how you run it: on a subscription it counts against your plan's usage limits, and only pay-as-you-go API-key users are billed per token. A longer piece, or more quality-gate loops, uses more. Services you connect with your own keys (Google Drive and Sheets, Airtable) are billed by those providers. See [What it costs](#what-it-costs).
 
 **Q: What content types are supported?**
 8 built-in: articles (1,500–2,000 words), blog posts (800–1,500), whitepapers (2,500–5,000), FAQs (600–1,200), research papers (4,000–8,000), video scripts (duration-driven, 15s–10min), case studies (case_study, 1,200–2,000, with a client-data provenance rule), and newsletters (500–1,200, subject-line package + one-CTA rule). Use `/contentforge:cf-template` to add custom types.
@@ -866,11 +866,11 @@ Older releases are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE). One exception: `config/humanization-patterns.json` is adapted from Wikipedia's *Signs of AI writing* and is distributed under CC BY-SA 4.0 — see [NOTICE.md](NOTICE.md).
+AGPL-3.0 — see [LICENSE](LICENSE). You can use it commercially. If you share a changed version, or let other people use one over a network, you must offer them its source under the same license. Versions up to 4.8.0 were released under MIT and stay available under it. One exception: `config/humanization-patterns.json` is adapted from Wikipedia's *Signs of AI writing* and is distributed under CC BY-SA 4.0 — see [NOTICE.md](NOTICE.md).
 
 ## Sponsor this project
 
-This plugin is MIT-licensed, free to use commercially, and collects no telemetry. What
+This plugin is free under the AGPL-3.0, commercial use included, and collects no telemetry. What
 sponsorship pays for is the unglamorous half of keeping it accurate: platform-API updates
 when a vendor ships a breaking version, model-registry refreshes when a model is retired,
 compliance passes when regulatory guidance moves, and issue triage.
@@ -893,6 +893,6 @@ Created by [Indranil Banerjee](https://indranil.in). Built for Claude Code and A
 
 ---
 
-<sub>Made with care by [Indranil Banerjee](https://indranil.in) · MIT-licensed · [⭐ Star the repo](https://github.com/indranilbanerjee/contentforge) if it helps you</sub>
+<sub>Made with care by [Indranil Banerjee](https://indranil.in) · AGPL-3.0 · [⭐ Star the repo](https://github.com/indranilbanerjee/contentforge) if it helps you</sub>
 
 Humanizer 43-pattern catalog adapted from [Wikipedia: Signs of AI Writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (CC BY-SA, WikiProject AI Cleanup) with structure influenced by [blader/humanizer](https://github.com/blader/humanizer) (MIT).

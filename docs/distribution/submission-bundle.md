@@ -31,7 +31,7 @@ ready to paste; items marked **[owner action]** need the account holder.
   telemetry informing briefs behind recurrence floors (never gates). Works
   with subagent dispatch or fully portable single-context execution.
 - **Homepage / repo / support:** https://github.com/indranilbanerjee/contentforge
-- **License:** MIT
+- **License:** AGPL-3.0 (SPDX: AGPL-3.0-only)
 - **Policy note for reviewers:** no hardcoded model ids, prices, or vendors
   (guarded by tests); AI-assistance disclosure layer on by default; no watermark
   detection or removal anywhere, permanently.

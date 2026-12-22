@@ -10,7 +10,7 @@ Ejecuta `/contentforge:create-content` con cada tema. El pipeline de 10 fases pr
 
 Sistema de producción de contenido empresarial de código abierto — **22 skills · 13 agentes especialistas · 10 puertas de calidad · humanizador anti-detección de IA de 43 patrones · un auditor de ejecución que rederiva cada puerta antes de que una ejecución pueda darse por terminada · 30 scripts de Python (biblioteca estándar; los pocos paquetes opcionales van fijados a una versión y nunca se instalan solos)**. Creado por [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-**Versión 4.8.0** · [Registro de cambios](CHANGELOG.md) · Licencia MIT · [Patrocina este proyecto ❤](https://github.com/sponsors/indranilbanerjee)
+**Versión 4.8.0** · [Registro de cambios](CHANGELOG.md) · Licencia AGPL-3.0 · [Patrocina este proyecto ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ ContentForge está creado y mantenido por **[Indranil "Neel" Banerjee](https://i
 
 Si ContentForge le ahorra tiempo a tu equipo, [⭐ dale una estrella al repositorio](https://github.com/indranilbanerjee/contentforge/stargazers) y considera [patrocinar el proyecto ❤](https://github.com/sponsors/indranilbanerjee) — eso mantiene sostenible el ritmo de lanzamientos.
 
-**Licencia:** MIT (excepto `config/humanization-patterns.json`: CC BY-SA 4.0, ver [NOTICE.md](NOTICE.md)) · **Seguridad:** [avisos privados](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **Incidencias:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**Licencia:** AGPL-3.0 (excepto `config/humanization-patterns.json`: CC BY-SA 4.0, ver [NOTICE.md](NOTICE.md)) · **Seguridad:** [avisos privados](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **Incidencias:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)

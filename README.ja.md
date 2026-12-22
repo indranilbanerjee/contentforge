@@ -10,7 +10,7 @@
 
 オープンソースのエンタープライズ向けコンテンツ制作システム — **22 スキル · 13 の専門エージェント · 10 の品質ゲート · 43 パターンの AI 検出ヒューマナイザー · すべてのゲートを再検証してからでなければランに完了を宣言させないランオーディター · 29 本の Python スクリプト（標準ライブラリ。任意のパッケージはバージョン固定で、自動ではインストールされません）**。開発者: [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow)。
 
-**バージョン 4.8.0** · [変更履歴](CHANGELOG.md) · MIT ライセンス · [このプロジェクトを支援する ❤](https://github.com/sponsors/indranilbanerjee)
+**バージョン 4.8.0** · [変更履歴](CHANGELOG.md) · AGPL-3.0 ライセンス · [このプロジェクトを支援する ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ ContentForge の開発と保守は **[Indranil "Neel" Banerjee](https://indranil
 
 ContentForge がチームの時間を節約できたなら、[⭐ リポジトリにスターを付けて](https://github.com/indranilbanerjee/contentforge/stargazers)、[プロジェクトへのスポンサー支援 ❤](https://github.com/sponsors/indranilbanerjee)もぜひご検討ください — 持続可能なリリースサイクルの維持につながります。
 
-**ライセンス:** MIT（`config/humanization-patterns.json` のみ CC BY-SA 4.0。[NOTICE.md](NOTICE.md) を参照） · **セキュリティ:** [非公開アドバイザリ](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **Issues:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**ライセンス:** AGPL-3.0（`config/humanization-patterns.json` のみ CC BY-SA 4.0。[NOTICE.md](NOTICE.md) を参照） · **セキュリティ:** [非公開アドバイザリ](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **Issues:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)

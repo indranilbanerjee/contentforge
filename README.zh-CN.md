@@ -10,7 +10,7 @@
 
 开源企业级内容生产系统——**22 个技能 · 13 个专家代理 · 10 道质量门 · 43 模式 AI 痕迹人性化引擎 · 一个在流水线宣告完成之前重新推导每道质量门的运行审计器 · 29 个 Python 脚本（标准库；少数可选包已固定版本，绝不自动安装）**。由 [Indranil Banerjee](https://indranil.in) 创建 · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow)。
 
-**版本 4.8.0** · [更新日志](CHANGELOG.md) · MIT 许可证 · [赞助本项目 ❤](https://github.com/sponsors/indranilbanerjee)
+**版本 4.8.0** · [更新日志](CHANGELOG.md) · AGPL-3.0 许可证 · [赞助本项目 ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ ContentForge 由 **[Indranil "Neel" Banerjee](https://indranil.in)** 构建并�
 
 如果 ContentForge 为你的团队节省了时间，欢迎[⭐ 为仓库加星](https://github.com/indranilbanerjee/contentforge/stargazers)，也欢迎考虑[赞助本项目 ❤](https://github.com/sponsors/indranilbanerjee)——这能让发布节奏保持可持续。
 
-**许可证：**MIT（`config/humanization-patterns.json` 除外：CC BY-SA 4.0，见 [NOTICE.md](NOTICE.md)） · **安全：**[私密安全通报](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **问题反馈：**[GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**许可证：**AGPL-3.0（`config/humanization-patterns.json` 除外：CC BY-SA 4.0，见 [NOTICE.md](NOTICE.md)） · **安全：**[私密安全通报](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **问题反馈：**[GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)

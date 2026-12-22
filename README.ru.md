@@ -10,7 +10,7 @@
 
 Система производства контента корпоративного уровня с открытым исходным кодом — **22 навыка · 13 агентов-специалистов · 10 гейтов качества · хуманизатор с 43 паттернами против ИИ-детекции · аудитор прогонов, заново выводящий каждый гейт, прежде чем прогон получит право назвать себя завершённым · 29 Python-скриптов (стандартная библиотека; немногие необязательные пакеты закреплены по версии и никогда не устанавливаются сами)**. Автор — [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-**Версия 4.8.0** · [История изменений](CHANGELOG.md) · Лицензия MIT · [Поддержать проект ❤](https://github.com/sponsors/indranilbanerjee)
+**Версия 4.8.0** · [История изменений](CHANGELOG.md) · Лицензия AGPL-3.0 · [Поддержать проект ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ ContentForge создаёт и сопровождает **[Indranil "Neel" Baner
 
 Если ContentForge экономит время вашей команде, [⭐ поставьте репозиторию звезду](https://github.com/indranilbanerjee/contentforge/stargazers) и подумайте о [спонсорстве проекта ❤](https://github.com/sponsors/indranilbanerjee) — это помогает поддерживать стабильный ритм релизов.
 
-**Лицензия:** MIT (кроме `config/humanization-patterns.json`: CC BY-SA 4.0, см. [NOTICE.md](NOTICE.md)) · **Безопасность:** [приватные уведомления об уязвимостях](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **Вопросы и баги:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**Лицензия:** AGPL-3.0 (кроме `config/humanization-patterns.json`: CC BY-SA 4.0, см. [NOTICE.md](NOTICE.md)) · **Безопасность:** [приватные уведомления об уязвимостях](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **Вопросы и баги:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)

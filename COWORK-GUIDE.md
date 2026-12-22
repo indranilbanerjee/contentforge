@@ -1509,7 +1509,7 @@ Phase 3 (Content Drafter) took 18 minutes (expected 5-7 min)
 - Integrations: 0 min — none are required; add Drive later if your team needs shared persistence
 
 **Q: Can I use ContentForge for free?**
-**A:** The plugin is free and open-source (MIT License). What it uses is yours:
+**A:** The plugin is free and open-source (AGPL-3.0). What it uses is yours:
 - Model usage, which counts against your Claude Cowork plan's usage limits (only pay-as-you-go API-key users are billed per token)
 - Google Drive and Sheets API usage, only if you opt into that backend (no per-request charge; Google limits it by quota)
 
@@ -1637,4 +1637,4 @@ If detected, loops back to Phase 3 for rewrite.
 **Version:** 3.16.1
 **Last Updated:** 2026-07-29
 **Author:** Indranil 'Neel' Banerjee
-**License:** MIT
+**License:** AGPL-3.0

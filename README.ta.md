@@ -10,7 +10,7 @@
 
 திறந்த மூல, நிறுவனத் தரத்திலான உள்ளடக்க உற்பத்தி அமைப்பு — **22 skills · 13 specialist agents · 10 quality gates · 43-வடிவ AI-கண்டறிதல் humanizer · ஓர் ஓட்டம் தன்னை முடிந்ததாக அறிவிக்கும் முன் ஒவ்வொரு gate-ஐயும் மீண்டும் தருவித்துச் சரிபார்க்கும் run auditor · 30 Python scripts (stdlib; சில விருப்பத் தொகுப்புகள் பதிப்பு பின் செய்யப்பட்டவை, தானாக ஒருபோதும் நிறுவப்படாது)**. உருவாக்கியவர்: [Indranil Banerjee](https://indranil.in) · [LinkedIn](https://www.linkedin.com/in/askneelnow/) · [X](https://x.com/askneelnow).
 
-**பதிப்பு 4.8.0** · [Changelog](CHANGELOG.md) · MIT உரிமம் · [இந்தத் திட்டத்தை ஆதரியுங்கள் ❤](https://github.com/sponsors/indranilbanerjee)
+**பதிப்பு 4.8.0** · [Changelog](CHANGELOG.md) · AGPL-3.0 உரிமம் · [இந்தத் திட்டத்தை ஆதரியுங்கள் ❤](https://github.com/sponsors/indranilbanerjee)
 
 ---
 
@@ -177,4 +177,4 @@ ContentForge-ஐ உருவாக்கிப் பராமரிப்ப�
 
 ContentForge உங்கள் அணியின் நேரத்தை மிச்சப்படுத்தினால், [⭐ repo-வுக்கு star கொடுங்கள்](https://github.com/indranilbanerjee/contentforge/stargazers); மேலும் [திட்டத்திற்கு sponsor செய்வதையும் ❤](https://github.com/sponsors/indranilbanerjee) பரிசீலியுங்கள் — இது release வேகத்தை நிலையாகத் தொடர உதவுகிறது.
 
-**உரிமம்:** MIT (விதிவிலக்கு `config/humanization-patterns.json`: CC BY-SA 4.0, பார்க்க [NOTICE.md](NOTICE.md)) · **பாதுகாப்பு:** [private advisories](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **சிக்கல்கள்:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
+**உரிமம்:** AGPL-3.0 (விதிவிலக்கு `config/humanization-patterns.json`: CC BY-SA 4.0, பார்க்க [NOTICE.md](NOTICE.md)) · **பாதுகாப்பு:** [private advisories](https://github.com/indranilbanerjee/contentforge/security/advisories/new) · **சிக்கல்கள்:** [GitHub Issues](https://github.com/indranilbanerjee/contentforge/issues)
