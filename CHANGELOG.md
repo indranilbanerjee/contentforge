@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Model list re-read on 2026-12-22
+
+- `scripts/model_registry.json` follows the vendors' pages as read on 2026-12-22. GPT-5 and o3 are retired (shut down 2026-12-11); Google sends requests for Gemini 4 Argon, Gemini Omni Flash 1.1, Gemini 2.5 Pro and Gemini 2.5 Flash to newer models. Added: Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Sol and Astra, GPT-6.3 Astra, Gemini 4 Carbon, Gemini Omni Flash 1.2 and Nano Banana 3. Claude Opus 4.1 and Imagen 4 are dropped, over 120 days after they retired.
+- `latest-text-openai`, `latest-balanced-openai`, `latest-text-google`, `latest-multimodal-google` and `latest-video-gemini-api` move to current models. Models less than 14 days old, and Nano Banana 3, are listed but no alias points at them yet.
+
 ## [4.8.0] - 2026-12-02
 
 Upgrading: nothing migrates. `run-audit.py` now fails an unfinished run whose Phase 6.5 saved no review sheet or pattern-hits file; a finalized run without them reads N/A (see [UPGRADE-GUIDE.md](UPGRADE-GUIDE.md)).
